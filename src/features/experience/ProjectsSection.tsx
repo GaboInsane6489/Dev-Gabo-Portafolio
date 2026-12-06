@@ -14,6 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { useLocale } from "@/shared/contexts/LocaleContext";
+import { useTheme } from "@/shared/contexts/ThemeContext";
 import {
   EASE_OUT_EXPO,
   SpotlightCard,
@@ -39,6 +40,8 @@ export function ProjectsSection() {
   const [activeCredential, setActiveCredential] =
     useState<CredentialModalData | null>(null);
   const { locale } = useLocale();
+  const { theme } = useTheme();
+  const isNight = theme === "dark";
   const items = EXPERIENCE_PROJECTS[locale];
   const education = EDUCATION_DATA[locale];
   const isEn = locale === "en";
@@ -127,12 +130,20 @@ export function ProjectsSection() {
                       alt={project.imageAlt}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] dark:brightness-90 dark:contrast-105"
+                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                     />
-                    <div
-                      aria-hidden="true"
-                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-stone-900/25 via-transparent to-transparent dark:from-[#0B0D1A]/70 dark:via-violet-950/15"
-                    />
+                    {project.imageNightSrc ? (
+                      <Image
+                        src={project.imageNightSrc}
+                        alt=""
+                        aria-hidden="true"
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        className={`object-cover transition-all duration-700 ease-out group-hover:scale-[1.03] ${
+                          isNight ? "opacity-100" : "opacity-0"
+                        }`}
+                      />
+                    ) : null}
                   </div>
 
                   <div className="flex flex-1 flex-col p-4 sm:p-5">

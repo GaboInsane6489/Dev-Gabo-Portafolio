@@ -69,10 +69,18 @@ export interface ExperienceMetric {
   label: string;
 }
 
+export type IssueCategory =
+  | "sse"
+  | "security"
+  | "hasura"
+  | "algorithms"
+  | "ui-infra";
+
 export interface IssueResolution {
   id: string;
   title: string;
   tag: string;
+  category?: IssueCategory;
   symptom: string;
   rootCause: string;
   fix: string;
@@ -94,6 +102,7 @@ export interface ProjectItem {
   subtitle: string;
   summary: string;
   imageSrc: string;
+  imageNightSrc?: string;
   imageAlt: string;
   tags: string[];
   badge: string;

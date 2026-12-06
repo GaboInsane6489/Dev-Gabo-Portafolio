@@ -1,4 +1,5 @@
 import type { Locale, ProjectItem, TimelineEntry } from "@/shared/types/portfolio";
+import { OBELTECH_ISSUES } from "./obeltechIssues";
 
 export const EXPERIENCE_SLUGS = [
   "pinax-platform",
@@ -83,82 +84,22 @@ export const EXPERIENCE_PROJECTS: Record<Locale, ProjectItem[]> = {
       subtitle: "Equipo Obeltech C.A. · Empleo Actual",
       summary:
         "Plataforma financiera empresarial donde lidero la capa Frontend/BFF en Next.js dentro de un equipo de 4 capas, cerrando +45 incidencias críticas en seguridad Zero-Trust, Hasura-First (15/15 SPs) y streaming SSE resiliente.",
-      imageSrc: "/images/project-pinax.jpg",
-      imageAlt: "Diagrama de arquitectura financiera y pipeline de datos",
+      imageSrc: "/images/exp-pinax-day.jpg",
+      imageNightSrc: "/images/exp-pinax-night.jpg",
+      imageAlt: "Ilustración Lo-Fi de arquitectura modular y pipeline de datos",
       tags: ["Next.js", "TypeScript", "Hasura", "SSE", "n8n"],
       badge: "Empleo actual · Privado",
-      actionLabel: "Explorar +45 Issues & Logros",
+      actionLabel: "Explorar 42 Issues & Logros",
       caseStudy: {
         challenge:
           "Coordinar en tiempo real flujos de análisis documental e IA sobre Next.js BFF, Hasura GraphQL, FastAPI y n8n sin race conditions, fugas de estado entre documentos ni exposición de consultas SQL/secretos en el navegador.",
         metrics: [
-          { value: "+45", label: "Tickets Resueltos" },
+          { value: "42+", label: "Tickets Resueltos" },
           { value: "15 / 15", label: "Hasura SPs" },
           { value: "0 F5", label: "SSE HTTP/3" },
           { value: "1,784 → 692", label: "Refactor SRP" },
         ],
-        resolutions: [
-          {
-            id: "pinax-sse",
-            title: "Streaming SSE Resiliente a Cloudflare HTTP/3 (0 F5)",
-            tag: "Real-Time · SSE",
-            symptom:
-              "Cortes de conexión por inactividad (error 524/QUIC), eventos mezclados entre pestañas (<1s race conditions) y necesidad de recargar (F5) tras procesos largos.",
-            rootCause:
-              "Ausencia de latidos Keep-Alive, canales no aislados por UUID/jobId y listeners concurrentes sin cola serializada.",
-            fix: "Construí un túnel SSE dual (jobId + UUID), Keep-Alive cada 15s + cabeceras anti-buffering, fan-out multi-suscriptor resistente a HMR y cola serializada (openTabsQueue) con limpieza determinista.",
-            outcome:
-              "Hidratación reactiva en vivo de extremo a extremo sin recargas manuales (0 F5) ni State Bleed.",
-          },
-          {
-            id: "pinax-zero-trust",
-            title: "Seguridad BFF Zero-Trust & Cero Secretos en Cliente",
-            tag: "Security · BFF",
-            symptom:
-              "Endpoints internos sin verificación uniforme de sesión y credenciales heredadas en capa cliente.",
-            rootCause:
-              "Falta de guardia centralizada en el BFF de Next.js y ausencia de validación criptográfica en webhooks.",
-            fix: "Implementé cookies HttpOnly, guardia centralizada (requireSession / requireAdmin), validación HMAC en tiempo constante (crypto.timingSafeEqual), mitigación anti-path-traversal y purga total de secretos en cliente/Docker.",
-            outcome:
-              "100% de rutas críticas protegidas con HTTP 401/403 y cero credenciales expuestas en el bundle.",
-          },
-          {
-            id: "pinax-hasura",
-            title: "Migración Hasura-First (15/15 Stored Procedures)",
-            tag: "Data · Hasura",
-            symptom:
-              "+55 consultas SQL directas desde múltiples rutas API generando acoplamiento y caídas en cascada.",
-            rootCause:
-              "Acceso directo a tablas desde el servidor web sin contratos tipados ni catálogo unificado de errores.",
-            fix: "Migré la capa BFF hacia 15/15 Stored Procedures certificados vía Hasura GraphQL/REST con introspección JSONB cacheada, catálogo api_error_codes y cierre del 100% de fallbacks críticos P0 (10/10).",
-            outcome:
-              "Contratos deterministas de lectura/escritura y trazabilidad exacta entre Frontend, BD y n8n.",
-          },
-          {
-            id: "pinax-algoritmos",
-            title: "Aislamiento Determinista FNV-1a & O(N²) → Map",
-            tag: "Algorithms · Integrity",
-            symptom:
-              "Contaminación cruzada entre subdocumentos en distintas escalas monetarias, cálculos O(N²) y reportes sin trazabilidad de descuadres.",
-            rootCause:
-              "Cachés sin hash de contenido y agrupaciones por texto plano en lugar de linaje jerárquico.",
-            fix: "Diseñé particionamiento por SubdocumentUnit, indexación recursiva de linaje N-niveles, caché determinista con hash FNV-1a, optimización O(N²) → Map y exportación Excel con fórmulas dinámicas.",
-            outcome:
-              "Cero mezcla entre subdocumentos, cuadres auditables al centavo y renderizado fluido.",
-          },
-          {
-            id: "pinax-refactor",
-            title: "Refactor SRP (1,784 → 692L), Nginx Gateway & Equipo",
-            tag: "Architecture · Infra",
-            symptom:
-              "Monolitos difíciles de mantener, prop drilling, CSS roto en modo oscuro y errores acumulados bloqueando builds estrictos.",
-            rootCause:
-              "Lógica de hidratación, estado y UI acopladas en un único archivo junto a configuración fragmentada.",
-            fix: "Descompuse el visor en Context + hooks (1,784 → 692L), creé adaptadores multi-sector y tokens CSS multi-marca, monté Nginx Gateway + Docker Linux y certifiqué E2E en 4 capas con el equipo.",
-            outcome:
-              "Build estricto 58/58 rutas con 0 errores, arquitectura escalable y despliegue unificado en producción.",
-          },
-        ],
+        resolutions: OBELTECH_ISSUES.es,
         architectureFlow: [
           {
             label: "Next.js BFF",
@@ -200,8 +141,9 @@ export const EXPERIENCE_PROJECTS: Record<Locale, ProjectItem[]> = {
       subtitle: "Equipo HarryPotterHead · Empleo Anterior",
       summary:
         "Plataforma internacional (+20k usuarios diarios) donde trabajé en economía virtual con SQL atómico, optimización de queries O(n)→O(1) y gamificación por eventos.",
-      imageSrc: "/images/project-hph.jpg",
-      imageAlt: "Ilustración de transacciones atómicas y gamificación",
+      imageSrc: "/images/exp-hph-day.jpg",
+      imageNightSrc: "/images/exp-hph-night.jpg",
+      imageAlt: "Ilustración Lo-Fi de transacciones atómicas y gamificación",
       tags: ["PHP", "SQL Atómico", "JavaScript", "AJAX", "Git Flow"],
       badge: "Empleo anterior · +20k DAU",
       actionLabel: "Explorar Logros & Issues",
@@ -292,8 +234,9 @@ export const EXPERIENCE_PROJECTS: Record<Locale, ProjectItem[]> = {
       subtitle: "Web Corporativa & Identidad Digital",
       summary:
         "Sitio corporativo moderno orientado a conversión con catálogo claro de servicios técnicos, arquitectura responsiva y carga instantánea en móviles.",
-      imageSrc: "/images/project-web.jpg",
-      imageAlt: "Wireframe de interfaz web responsiva",
+      imageSrc: "/images/exp-web-day.jpg",
+      imageNightSrc: "/images/exp-web-night.jpg",
+      imageAlt: "Ilustración Lo-Fi de diseño web responsivo",
       tags: ["Next.js", "Tailwind CSS", "TypeScript", "UI/UX"],
       badge: "Cliente · Web",
       actionLabel: "Explorar Arquitectura",
@@ -368,82 +311,22 @@ export const EXPERIENCE_PROJECTS: Record<Locale, ProjectItem[]> = {
       subtitle: "Obeltech C.A. Team · Current Employment",
       summary:
         "Enterprise financial platform where I own the Next.js Frontend/BFF layer inside a 4-tier engineering team—closing 45+ production issues across Zero-Trust security, Hasura-First (15/15 SPs), and resilient SSE streaming.",
-      imageSrc: "/images/project-pinax.jpg",
-      imageAlt: "Financial AI architecture and data pipeline diagram",
+      imageSrc: "/images/exp-pinax-day.jpg",
+      imageNightSrc: "/images/exp-pinax-night.jpg",
+      imageAlt: "Lo-Fi illustration of modular BFF architecture and data pipelines",
       tags: ["Next.js", "TypeScript", "Hasura", "SSE", "n8n"],
       badge: "Current job · Private",
-      actionLabel: "Explore 45+ Issues & Impact",
+      actionLabel: "Explore 42 Issues & Impact",
       caseStudy: {
         challenge:
           "Coordinate real-time AI and document pipelines across Next.js BFF, Hasura GraphQL, FastAPI, and n8n without UI race conditions, cross-document state bleed, or client-side secret/SQL exposure.",
         metrics: [
-          { value: "45+", label: "Issues Resolved" },
+          { value: "42+", label: "Issues Resolved" },
           { value: "15 / 15", label: "Hasura SPs" },
           { value: "0 F5", label: "HTTP/3 SSE" },
           { value: "1,784 → 692", label: "SRP Refactor" },
         ],
-        resolutions: [
-          {
-            id: "pinax-sse",
-            title: "HTTP/3-Resilient Dual SSE Streaming (0 F5)",
-            tag: "Real-Time · SSE",
-            symptom:
-              "Idle stream drops (524/QUIC), cross-tab race conditions (<1s), and manual browser reloads (F5) after long AI jobs.",
-            rootCause:
-              "Missing Keep-Alive heartbeats, unscoped event streams, and concurrent listeners without a serialized queue.",
-            fix: "Built a dual SSE tunnel (jobId + UUID), 15s Keep-Alive + anti-buffering headers, HMR-safe multi-subscriber fan-out, and serialized openTabsQueue hydration.",
-            outcome:
-              "End-to-end reactive live UI updates with zero manual reloads (0 F5) and zero state bleed.",
-          },
-          {
-            id: "pinax-zero-trust",
-            title: "Zero-Trust BFF & Client Secret Purge",
-            tag: "Security · BFF",
-            symptom:
-              "Unprotected internal endpoints and legacy credential references near client code.",
-            rootCause:
-              "Lack of centralized BFF session guards and constant-time webhook signature checks.",
-            fix: "Enforced HttpOnly sessions, centralized requireSession/requireAdmin guards, timingSafeEqual HMAC checks, path-traversal sanitization, and full secret purge from client/Docker.",
-            outcome:
-              "100% of critical endpoints protected (HTTP 401/403) with zero client bundle secrets.",
-          },
-          {
-            id: "pinax-hasura",
-            title: "Hasura-First Migration (15/15 Stored Procedures)",
-            tag: "Data · Hasura",
-            symptom:
-              "55+ direct SQL queries across API routes creating tight coupling and cascading failures.",
-            rootCause:
-              "Direct DB access from route handlers without typed contracts or standardized error codes.",
-            fix: "Migrated BFF reads/writes to 15/15 certified Hasura Stored Procedures with cached JSONB introspection, api_error_codes catalog, and 100% P0 fallback removal (10/10).",
-            outcome:
-              "Deterministic data contracts and clean traceability across Frontend, DB, and n8n.",
-          },
-          {
-            id: "pinax-algoritmos",
-            title: "Deterministic FNV-1a Isolation & O(N²) → Map",
-            tag: "Algorithms · Integrity",
-            symptom:
-              "Cross-contamination between subdocuments in different monetary scales, O(N²) lookups, and opaque exports.",
-            rootCause:
-              "Content-blind caches and flat text matching instead of hierarchical parent lineage.",
-            fix: "Built SubdocumentUnit partitioning, N-level recursive lineage indexing, FNV-1a deterministic cache keys, O(N²) → Map optimization, and formula-driven Excel exports.",
-            outcome:
-              "Zero cross-document bleed, cent-accurate auditable totals, and fast rendering.",
-          },
-          {
-            id: "pinax-refactor",
-            title: "SRP Refactor (1,784 → 692L), Nginx Gateway & Team",
-            tag: "Architecture · Infra",
-            symptom:
-              "Monolithic components, prop drilling, broken dark-mode overrides, and lint/build debt.",
-            rootCause:
-              "Hydration, state, and presentation tightly coupled alongside fragmented routing.",
-            fix: "Decomposed viewer into Context + hooks (1,784 → 692L), added multi-sector adapters and multi-brand CSS tokens, deployed Nginx Gateway + Docker, and ran 4-tier E2E QA.",
-            outcome:
-              "Strict 58/58 route production builds with 0 errors and unified gateway deployment.",
-          },
-        ],
+        resolutions: OBELTECH_ISSUES.en,
         architectureFlow: [
           {
             label: "Next.js BFF",
@@ -485,8 +368,9 @@ export const EXPERIENCE_PROJECTS: Record<Locale, ProjectItem[]> = {
       subtitle: "HarryPotterHead Team · Past Employment",
       summary:
         "International platform (20k+ DAU) where I engineered atomic SQL virtual economy flows, O(n)→O(1) query optimizations, and event-driven gamification.",
-      imageSrc: "/images/project-hph.jpg",
-      imageAlt: "Atomic transactions and gamification diagram",
+      imageSrc: "/images/exp-hph-day.jpg",
+      imageNightSrc: "/images/exp-hph-night.jpg",
+      imageAlt: "Lo-Fi illustration of atomic transactions and achievements",
       tags: ["PHP", "Atomic SQL", "JavaScript", "AJAX", "Git Flow"],
       badge: "Past job · 20k+ DAU",
       actionLabel: "Explore Impact & Issues",
@@ -577,8 +461,9 @@ export const EXPERIENCE_PROJECTS: Record<Locale, ProjectItem[]> = {
       subtitle: "Corporate Web & Digital Identity",
       summary:
         "Conversion-focused modern corporate landing page with clean technical service presentation, responsive layout, and fast mobile load performance.",
-      imageSrc: "/images/project-web.jpg",
-      imageAlt: "Minimalist responsive web interface wireframe",
+      imageSrc: "/images/exp-web-day.jpg",
+      imageNightSrc: "/images/exp-web-night.jpg",
+      imageAlt: "Lo-Fi illustration of responsive web interface design",
       tags: ["Next.js", "Tailwind CSS", "TypeScript", "UI/UX"],
       badge: "Client · Web",
       actionLabel: "Explore Architecture",

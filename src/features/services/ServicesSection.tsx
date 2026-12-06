@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -15,6 +16,7 @@ import {
   Send,
 } from "lucide-react";
 import { useLocale } from "@/shared/contexts/LocaleContext";
+import { useTheme } from "@/shared/contexts/ThemeContext";
 import { PROFILE_DATA } from "@/shared/data/profile";
 import { TRANSLATIONS } from "@/data/translations";
 import {
@@ -34,6 +36,8 @@ const SERVICE_ICONS = {
 
 export function ServicesSection() {
   const { locale } = useLocale();
+  const { theme } = useTheme();
+  const isNight = theme === "dark";
   const copy = TRANSLATIONS[locale].services;
   const isEn = locale === "en";
 
@@ -207,17 +211,36 @@ export function ServicesSection() {
           {/* Canales Directos 1-Clic (5 cols) */}
           <SpotlightCard className="justify-between p-5 sm:p-6 lg:col-span-5">
             <div>
-              <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-amber-700 dark:text-violet-300">
-                {isEn ? "Direct Channels" : "Canales Directos"}
-              </p>
-              <h2 className="mt-1 text-lg font-bold tracking-tight text-stone-900 sm:text-xl dark:text-violet-50">
-                {isEn ? "Connect With Me" : "Conecta Conmigo"}
-              </h2>
-              <p className="mt-1 text-xs text-stone-600 sm:text-sm dark:text-slate-300">
-                {TRANSLATIONS[locale].hero.location}
-              </p>
+              <div className="relative mb-3.5 aspect-[16/9] w-full overflow-hidden rounded-xl border border-[#E7E2D8] bg-[#FBF8F3] dark:border-violet-400/20 dark:bg-[#0B0D1A]">
+                <Image
+                  src="/images/contact-lofi-day.jpg"
+                  alt={isEn ? "Lo-Fi Contact Studio" : "Estudio Lo-Fi de Contacto"}
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 420px"
+                  className="object-cover"
+                />
+                <Image
+                  src="/images/contact-lofi-night.jpg"
+                  alt=""
+                  aria-hidden="true"
+                  fill
+                  sizes="(max-width: 1024px) 100vw, 420px"
+                  className={`object-cover transition-opacity duration-700 ${
+                    isNight ? "opacity-100" : "opacity-0"
+                  }`}
+                />
+              </div>
 
-              <div className="mt-4 space-y-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="text-base font-bold tracking-tight text-stone-900 sm:text-lg dark:text-violet-50">
+                  {isEn ? "Direct Channels" : "Canales Directos"}
+                </h2>
+                <span className="font-mono text-[10px] text-stone-400 dark:text-slate-400">
+                  Caracas · Remoto
+                </span>
+              </div>
+
+              <div className="mt-3 space-y-2">
                 <div className="flex items-center justify-between gap-2 rounded-xl border border-[#E7E2D8] bg-[#FBF8F3] px-3.5 py-2.5 dark:border-violet-400/20 dark:bg-[#0B0D1A]">
                   <a
                     href={`mailto:${PROFILE_DATA.email}`}
