@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { CvDocument } from "@/components/cv/CvDocument";
-import { PROFILE_DATA } from "@/data/profile";
+import { CvDocument } from "@/features/cv/CvDocument";
 
 export const metadata: Metadata = {
-  title: `CV · ${PROFILE_DATA.fullName}`,
-  description: PROFILE_DATA.headline,
+  title: "CV | Gabriel González — Software Engineer & Full Stack Developer",
+  description:
+    "Currículum Vitae de Gabriel González. Experiencia en Obeltech (PINAX), HarryPotterHead, Next.js, TypeScript, Hasura GraphQL, PostgreSQL y n8n.",
 };
 
 export default function CvPage() {

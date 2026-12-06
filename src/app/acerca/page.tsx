@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
-import { PageTransition } from "@/components/motion/MotionPrimitives";
-import { AboutSection } from "@/components/sections/AboutSection";
+import { AboutSection } from "@/features/about/AboutSection";
+import { PageTransition } from "@/shared/motion/MotionPrimitives";
 
 export const metadata: Metadata = {
-  title: "Acerca de Mí | Gabriel González",
+  title: "Acerca | Gabriel González",
   description:
-    "Formación en Ingeniería en Informática (IUJO), Certificación Full Stack (EDTecnica), trayectoria y stack técnico.",
+    "Perfil profesional, trayectoria en Obeltech y HarryPotterHead, formación en el IUJO y EDTecnica.",
 };
 
 export default function AcercaPage() {
   return (
-    <main className="min-h-[calc(100vh-5rem)]">
+    <main className="min-h-[calc(100vh-4.5rem)]">
       <PageTransition>
         <AboutSection />
       </PageTransition>

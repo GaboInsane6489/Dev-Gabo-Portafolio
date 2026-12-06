@@ -1,10 +1,9 @@
 import type {
   Locale,
   NavItem,
-  ProjectItem,
   ServiceItem,
   TimelineEntry,
-} from "@/types/portfolio";
+} from "@/shared/types/portfolio";
 
 interface LocalizedContent {
   nav: NavItem[];
@@ -28,18 +27,6 @@ interface LocalizedContent {
     skillsHeading: string;
     experience: TimelineEntry[];
     education: TimelineEntry[];
-  };
-  projects: {
-    title: string;
-    subtitle: string;
-    items: ProjectItem[];
-    modalLabels: {
-      challenge: string;
-      flow: string;
-      architecture: string;
-      impact: string;
-      close: string;
-    };
   };
   services: {
     title: string;
@@ -143,106 +130,6 @@ export const TRANSLATIONS: Record<Locale, LocalizedContent> = {
           location: "Caracas, Venezuela",
           description:
             "Programa intensivo de 8 meses en desarrollo Frontend, Backend con Node.js, bases de datos y arquitectura web moderna.",
-        },
-      ],
-    },
-    projects: {
-      title: "Experiencia en Sistemas",
-      subtitle:
-        "Sistemas en producción donde he participado como parte del equipo de ingeniería",
-      modalLabels: {
-        challenge: "Desafío Técnico",
-        flow: "Flujo de Arquitectura",
-        architecture: "Mis Aportes en el Equipo",
-        impact: "Impacto Verificable",
-        close: "Cerrar detalles",
-      },
-      items: [
-        {
-          id: "pinax-platform",
-          title: "PINAX Financial AI Platform",
-          subtitle: "Equipo Obeltech C.A. · Empleo Actual",
-          summary:
-            "Plataforma empresarial privada de Obeltech donde formo parte del equipo desarrollando la capa BFF en Next.js, Hasura GraphQL, pipelines SSE e integración con n8n.",
-          imageSrc: "/images/project-pinax.jpg",
-          imageAlt:
-            "Diagrama minimalista de arquitectura financiera y pipeline de datos",
-          tags: ["Next.js", "TypeScript", "Hasura", "SSE", "n8n"],
-          badge: "Empleo actual · Privado",
-          actionLabel: "Ver Aportes",
-          caseStudy: {
-            challenge:
-              "Procesar estados financieros complejos (PDFs multi-ejercicio) en tiempo real sin race conditions en UI, eliminando deuda técnica, consultas SQL directas desde cliente y fugas de estado entre documentos.",
-            architectureFlow: [
-              { label: "Next.js BFF", detail: "HttpOnly + RBAC" },
-              { label: "Hasura :8085", detail: "15 SPs + M2M RS256" },
-              { label: "PostgreSQL 18", detail: "Auditoría & Balances" },
-              { label: "n8n + Gemini AI", detail: "OCR & SSE Stream" },
-            ],
-            architecture: [
-              "Capa BFF Zero-Trust en Next.js con sesiones HttpOnly, verificación HMAC (crypto.timingSafeEqual) y guardia RBAC.",
-              "Migración Hasura-First hacia 15/15 Stored Procedures certificados en PostgreSQL 18.",
-              "Motor de Server-Sent Events (SSE) con fan-out multi-suscriptor y cola serializada para hidratación sin recargas (0 F5).",
-              "Descomposición de God Files (DocumentViewer 1,784L → 692L), adaptadores multi-sector y exportador Excel con fórmulas dinámicas.",
-            ],
-            impact: [
-              "683 errores de ESLint reducidos a 0 con build estricto de 58/58 rutas.",
-              "Aislamiento determinista de subdocumentos contables con cuadre exacto al centavo.",
-              "Operación en entorno productivo bancario con Nginx Gateway y contenedores Docker.",
-            ],
-          },
-        },
-        {
-          id: "harrypotterhead-core",
-          title: "HarryPotterHead Core Systems",
-          subtitle: "Equipo HarryPotterHead · Empleo Anterior",
-          summary:
-            "Plataforma internacional (+20k usuarios diarios) donde trabajé como desarrollador Full Stack en economía virtual, SQL atómico, logros por eventos y UX con AJAX.",
-          imageSrc: "/images/project-hph.jpg",
-          imageAlt:
-            "Ilustración minimalista de transacciones atómicas y gamificación",
-          tags: ["PHP", "SQL Atómico", "JavaScript", "AJAX", "Git Flow"],
-          badge: "Empleo anterior · +20k DAU",
-          actionLabel: "Ver Aportes",
-          caseStudy: {
-            challenge:
-              "Mantener la integridad de saldos y coleccionables bajo alta concurrencia diaria, evitando duplicidad de canjes y reduciendo la latencia de consultas repetitivas.",
-            architecture: [
-              "Refactorización del sistema de canje dinámico (Smart Reroll) con transacciones SQL atómicas para eliminar race conditions.",
-              "Optimización de consultas de O(n) a O(1) mediante Bulk Inserts.",
-              "Motor de logros y alertas disparado por eventos de mensajería y actividad.",
-              "Tooltips dinámicos y vistas previas de perfil cargadas vía AJAX para reducir carga en servidor.",
-            ],
-            impact: [
-              "Cero inconsistencias de saldo en operaciones concurrentes.",
-              "Reducción significativa de carga de servidor y mejora directa en fluidez de navegación.",
-            ],
-          },
-        },
-        {
-          id: "instalaciones-garcias",
-          title: "Instalaciones Garcia's",
-          subtitle: "Web Corporativa & Identidad Digital",
-          summary:
-            "Landing page moderna orientada a conversión, diseño limpio de servicios técnicos, arquitectura responsiva y rendimiento optimizado.",
-          imageSrc: "/images/project-web.jpg",
-          imageAlt: "Wireframe minimalista de interfaz web responsiva",
-          tags: ["Next.js", "Tailwind CSS", "TypeScript", "UI/UX"],
-          badge: "Cliente · Web",
-          actionLabel: "Ver Detalles",
-          caseStudy: {
-            challenge:
-              "Comunicar de forma clara y confiable los servicios de la empresa con una presencia digital rápida, directa y adaptada a dispositivos móviles.",
-            architecture: [
-              "Diseño modular orientado a jerarquía visual y espacio negativo.",
-              "Componentes responsivos optimizados para carga instantánea y SEO técnico.",
-              "Flujo de contacto directo para captación de clientes potenciales.",
-            ],
-            impact: [
-              "Identidad digital sólida con navegación intuitiva en desktop y móvil.",
-              "Estructura lista para escalar nuevas secciones de servicios sin fricción.",
-            ],
-          },
         },
       ],
     },
@@ -372,106 +259,6 @@ export const TRANSLATIONS: Record<Locale, LocalizedContent> = {
           location: "Caracas, Venezuela",
           description:
             "Intensive 8-month program covering Frontend, Node.js Backend, databases, and modern web architecture.",
-        },
-      ],
-    },
-    projects: {
-      title: "Systems Experience",
-      subtitle:
-        "Production systems I have contributed to as part of engineering teams",
-      modalLabels: {
-        challenge: "Engineering Challenge",
-        flow: "Architecture Flow",
-        architecture: "My Team Contributions",
-        impact: "Measurable Impact",
-        close: "Close details",
-      },
-      items: [
-        {
-          id: "pinax-platform",
-          title: "PINAX Financial AI Platform",
-          subtitle: "Obeltech C.A. Team · Current Employment",
-          summary:
-            "Private enterprise platform at Obeltech where I contribute as part of the engineering team on the Next.js BFF, Hasura GraphQL, SSE pipelines, and n8n integration.",
-          imageSrc: "/images/project-pinax.jpg",
-          imageAlt:
-            "Minimalist diagram of financial AI architecture and data pipeline",
-          tags: ["Next.js", "TypeScript", "Hasura", "SSE", "n8n"],
-          badge: "Current job · Private",
-          actionLabel: "View Contributions",
-          caseStudy: {
-            challenge:
-              "Process multi-year financial statements (PDFs) in real time without UI race conditions, eliminating legacy technical debt, client-side SQL exposure, and cross-document state bleed.",
-            architectureFlow: [
-              { label: "Next.js BFF", detail: "HttpOnly + RBAC" },
-              { label: "Hasura :8085", detail: "15 SPs + M2M RS256" },
-              { label: "PostgreSQL 18", detail: "Audit & Ledgers" },
-              { label: "n8n + Gemini AI", detail: "OCR & SSE Stream" },
-            ],
-            architecture: [
-              "Zero-Trust Next.js BFF with HttpOnly session cookies, HMAC verification (crypto.timingSafeEqual), and RBAC guards.",
-              "Hasura-First migration to 15/15 certified PostgreSQL 18 Stored Procedures.",
-              "Multi-subscriber SSE engine with serialized tab hydration queue (zero manual reloads).",
-              "Refactored God Files (DocumentViewer 1,784L → 692L), multi-sector adapters, and formula-driven Excel exports.",
-            ],
-            impact: [
-              "683 ESLint errors reduced to 0 with strict 58/58 route production builds.",
-              "Deterministic subdocument isolation with cent-accurate balance reconciliation.",
-              "Production banking deployment behind Nginx Gateway and Docker Compose.",
-            ],
-          },
-        },
-        {
-          id: "harrypotterhead-core",
-          title: "HarryPotterHead Core Systems",
-          subtitle: "HarryPotterHead Team · Past Employment",
-          summary:
-            "International platform (20k+ DAU) where I worked as a Full Stack Developer on virtual economy, atomic SQL, event achievements, and async AJAX UX.",
-          imageSrc: "/images/project-hph.jpg",
-          imageAlt:
-            "Minimalist illustration of atomic database transactions and achievements",
-          tags: ["PHP", "Atomic SQL", "JavaScript", "AJAX", "Git Flow"],
-          badge: "Past job · 20k+ DAU",
-          actionLabel: "View Contributions",
-          caseStudy: {
-            challenge:
-              "Guarantee balance and collectible integrity under high daily concurrency while eliminating duplicate redemptions and heavy page loads.",
-            architecture: [
-              "Refactored Smart Reroll redemption with atomic SQL transactions to prevent race conditions.",
-              "Optimized queries from O(n) to O(1) via Bulk Inserts.",
-              "Event-driven achievement and real-time alert engine.",
-              "Dynamic AJAX tooltips and profile previews reducing server load.",
-            ],
-            impact: [
-              "Zero balance inconsistencies under concurrent user actions.",
-              "Lower server load and noticeably smoother navigation.",
-            ],
-          },
-        },
-        {
-          id: "instalaciones-garcias",
-          title: "Instalaciones Garcia's",
-          subtitle: "Corporate Web & Digital Identity",
-          summary:
-            "Conversion-focused modern landing page with clean technical service presentation, responsive layout, and fast load performance.",
-          imageSrc: "/images/project-web.jpg",
-          imageAlt: "Minimalist responsive web interface wireframe",
-          tags: ["Next.js", "Tailwind CSS", "TypeScript", "UI/UX"],
-          badge: "Client · Web",
-          actionLabel: "View Details",
-          caseStudy: {
-            challenge:
-              "Communicate technical services clearly and credibly through a fast, mobile-first digital presence.",
-            architecture: [
-              "Modular component layout built around visual hierarchy and whitespace.",
-              "Responsive UI tuned for instant first paint and technical SEO.",
-              "Direct lead-capture contact flow.",
-            ],
-            impact: [
-              "Cohesive brand identity across desktop and mobile viewports.",
-              "Extensible structure ready for new service lines.",
-            ],
-          },
         },
       ],
     },

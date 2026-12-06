@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
-import { PageTransition } from "@/components/motion/MotionPrimitives";
-import { ProjectsSection } from "@/components/sections/ProjectsSection";
+import { ProjectsSection } from "@/features/experience/ProjectsSection";
+import { PageTransition } from "@/shared/motion/MotionPrimitives";
 
 export const metadata: Metadata = {
   title: "Experiencia | Gabriel González",
   description:
-    "Sistemas en producción y contribuciones en equipos de ingeniería: Obeltech C.A. (PINAX) y HarryPotterHead.",
+    "Sistemas en producción, issues resueltas, certificaciones verificadas y Tech Stack de Gabriel González.",
 };
 
 export default function ExperienciaPage() {
   return (
-    <main className="min-h-[calc(100vh-5rem)]">
+    <main className="min-h-[calc(100vh-4.5rem)]">
       <PageTransition>
         <ProjectsSection />
       </PageTransition>

@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { FloatingNavbar } from "@/components/layout/FloatingNavbar";
-import { Footer } from "@/components/layout/Footer";
-import { MotionProvider } from "@/components/motion/MotionProvider";
-import { LocaleProvider } from "@/contexts/LocaleContext";
-import { ThemeProvider } from "@/contexts/ThemeContext";
-import { PROFILE_DATA } from "@/data/profile";
+import { PortfolioAssistant } from "@/features/assistant/PortfolioAssistant";
+import { PROFILE_DATA } from "@/shared/data/profile";
+import { FloatingNavbar } from "@/shared/layout/FloatingNavbar";
+import { Footer } from "@/shared/layout/Footer";
+import { MotionProvider } from "@/shared/motion/MotionProvider";
+import { LocaleProvider } from "@/shared/contexts/LocaleContext";
+import { ThemeProvider } from "@/shared/contexts/ThemeContext";
+import { StarfieldBackground } from "@/shared/ui/StarfieldBackground";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -61,6 +63,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           aria-hidden="true"
           className="pointer-events-none fixed inset-0 -z-10 overflow-hidden print:hidden"
         >
+          <StarfieldBackground />
           <div className="bg-lofi-grid absolute inset-0" />
           <div className="absolute -top-44 left-1/2 h-[500px] w-[820px] -translate-x-1/2 rounded-full bg-amber-500/[0.06] blur-3xl dark:bg-violet-600/[0.13]" />
           <div className="absolute bottom-0 right-1/4 h-[360px] w-[520px] rounded-full bg-orange-400/[0.04] blur-3xl dark:bg-sky-500/[0.08]" />
@@ -71,6 +74,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               <FloatingNavbar />
               <div className="flex-1">{children}</div>
               <Footer />
+              <PortfolioAssistant />
             </MotionProvider>
           </LocaleProvider>
         </ThemeProvider>

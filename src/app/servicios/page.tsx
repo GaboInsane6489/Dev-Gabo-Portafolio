@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
-import { PageTransition } from "@/components/motion/MotionPrimitives";
-import { ServicesSection } from "@/components/sections/ServicesSection";
+import { ServicesSection } from "@/features/services/ServicesSection";
+import { PageTransition } from "@/shared/motion/MotionPrimitives";
 
 export const metadata: Metadata = {
-  title: "Servicios | Gabriel González",
+  title: "Servicios y Contacto | Gabriel González",
   description:
-    "Arquitectura Web & BFF con Next.js, integración de IA y workflows n8n, y desarrollo Full Stack.",
+    "Arquitectura Web & BFF, Integración de Agentes IA & n8n, y Desarrollo Full Stack.",
 };
 
 export default function ServiciosPage() {
   return (
-    <main className="min-h-[calc(100vh-5rem)]">
+    <main className="min-h-[calc(100vh-4.5rem)]">
       <PageTransition>
         <ServicesSection />
       </PageTransition>
