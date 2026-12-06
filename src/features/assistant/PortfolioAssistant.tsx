@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, m } from "framer-motion";
-import { ArrowUpRight, Bot, Send, Sparkles, X } from "lucide-react";
+import { ArrowUpRight, Send, Sparkles, X } from "lucide-react";
 import { useLocale } from "@/shared/contexts/LocaleContext";
 import { EASE_OUT_EXPO } from "@/shared/motion/MotionPrimitives";
 import {
@@ -86,7 +87,7 @@ export function PortfolioAssistant() {
   const quickPrompts = QUICK_PROMPTS[locale];
 
   return (
-    <div className="fixed bottom-4 right-4 z-40 sm:bottom-5 sm:right-5 print:hidden">
+    <div className="fixed bottom-20 right-3 z-40 md:bottom-5 md:right-5 print:hidden">
       <AnimatePresence>
         {isOpen ? (
           <m.div
@@ -99,8 +100,14 @@ export function PortfolioAssistant() {
             {/* Header */}
             <div className="flex items-center justify-between border-b border-[#E7E2D8] bg-white/80 px-4 py-3 dark:border-violet-400/20 dark:bg-[#0B0D1A]/80">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-stone-900 text-white dark:bg-violet-400 dark:text-[#0B0D1A]">
-                  <Bot size={16} />
+                <span className="relative h-8 w-8 overflow-hidden rounded-xl border border-amber-700/30 bg-[#0B0D1A] dark:border-violet-400/30">
+                  <Image
+                    src="/images/fox-emblem.jpg"
+                    alt="Gabo AI"
+                    fill
+                    sizes="32px"
+                    className="object-cover"
+                  />
                 </span>
                 <div>
                   <p className="text-xs font-bold text-stone-900 dark:text-violet-50">
@@ -200,10 +207,10 @@ export function PortfolioAssistant() {
               ) : null}
             </div>
 
-            {/* Input */}
+            {/* Input (16px en móvil para evitar auto-zoom iOS) */}
             <form
               onSubmit={handleSubmit}
-              className="flex items-center gap-2 border-t border-[#E7E2D8] bg-white/85 px-3 py-2.5 dark:border-violet-400/20 dark:bg-[#0B0D1A]/85"
+              className="flex items-center gap-2 border-t border-[#E7E2D8] bg-white/85 px-3 py-2 dark:border-violet-400/20 dark:bg-[#0B0D1A]/85"
             >
               <input
                 type="text"
@@ -212,12 +219,12 @@ export function PortfolioAssistant() {
                 placeholder={
                   isEn ? "Ask about stack, experience..." : "Pregunta sobre stack, experiencia..."
                 }
-                className="flex-1 bg-transparent text-xs text-stone-900 outline-none placeholder:text-stone-400 dark:text-violet-50 dark:placeholder:text-slate-500"
+                className="min-h-[40px] flex-1 bg-transparent text-base text-stone-900 outline-none placeholder:text-stone-400 sm:text-xs dark:text-violet-50 dark:placeholder:text-slate-500"
               />
               <button
                 type="submit"
                 aria-label={isEn ? "Send" : "Enviar"}
-                className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-lg bg-stone-900 text-white transition-colors hover:bg-stone-800 dark:bg-violet-400 dark:text-[#0B0D1A] dark:hover:bg-violet-300"
+                className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg bg-stone-900 text-white transition-colors hover:bg-stone-800 sm:h-7 sm:w-7 dark:bg-violet-400 dark:text-[#0B0D1A] dark:hover:bg-violet-300"
               >
                 <Send size={13} />
               </button>

@@ -243,8 +243,8 @@ export function ExperienceDetailClient({ slug }: ExperienceDetailClientProps) {
               transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
               className="mt-4 grid gap-4 lg:grid-cols-12"
             >
-              {/* Lista seleccionable de Issues */}
-              <div className="space-y-2 lg:col-span-5">
+              {/* Lista seleccionable de Issues (pills horizontales en móvil, vertical en desktop) */}
+              <div className="flex gap-2 overflow-x-auto pb-1 snap-x lg:col-span-5 lg:block lg:space-y-2 lg:overflow-visible lg:pb-0">
                 {resolutions.map((issue) => {
                   const isSelected = activeIssue.id === issue.id;
                   return (
@@ -252,7 +252,7 @@ export function ExperienceDetailClient({ slug }: ExperienceDetailClientProps) {
                       key={issue.id}
                       type="button"
                       onClick={() => setSelectedIssueId(issue.id)}
-                      className={`w-full cursor-pointer rounded-2xl border p-3.5 text-left transition-all duration-200 ${
+                      className={`min-w-[230px] shrink-0 snap-start cursor-pointer rounded-2xl border p-3.5 text-left transition-all duration-200 lg:w-full lg:min-w-0 ${
                         isSelected
                           ? "border-amber-600/80 bg-white shadow-xs ring-1 ring-amber-600/20 dark:border-violet-400 dark:bg-[#161A33] dark:ring-violet-400/30"
                           : "border-[#E7E2D8] bg-white/80 hover:border-stone-300 dark:border-violet-400/15 dark:bg-[#121528]/80 dark:hover:border-violet-400/40"

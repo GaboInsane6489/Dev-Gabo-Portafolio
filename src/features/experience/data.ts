@@ -82,57 +82,81 @@ export const EXPERIENCE_PROJECTS: Record<Locale, ProjectItem[]> = {
       title: "PINAX Financial AI Platform",
       subtitle: "Equipo Obeltech C.A. · Empleo Actual",
       summary:
-        "Plataforma financiera empresarial donde lidero la capa Frontend/BFF en Next.js, migración Hasura-First, streaming SSE en vivo e integración con agentes IA en n8n.",
+        "Plataforma financiera empresarial donde lidero la capa Frontend/BFF en Next.js dentro de un equipo de 4 capas, cerrando +45 incidencias críticas en seguridad Zero-Trust, Hasura-First (15/15 SPs) y streaming SSE resiliente.",
       imageSrc: "/images/project-pinax.jpg",
       imageAlt: "Diagrama de arquitectura financiera y pipeline de datos",
       tags: ["Next.js", "TypeScript", "Hasura", "SSE", "n8n"],
       badge: "Empleo actual · Privado",
-      actionLabel: "Explorar Logros & Issues",
+      actionLabel: "Explorar +45 Issues & Logros",
       caseStudy: {
         challenge:
-          "Procesar estados financieros multi-ejercicio en tiempo real sin race conditions en UI, eliminando consultas SQL directas desde cliente, deuda técnica acumulada y fugas de estado entre documentos.",
+          "Coordinar en tiempo real flujos de análisis documental e IA sobre Next.js BFF, Hasura GraphQL, FastAPI y n8n sin race conditions, fugas de estado entre documentos ni exposición de consultas SQL/secretos en el navegador.",
         metrics: [
-          { value: "683 → 0", label: "Errores ESLint" },
+          { value: "+45", label: "Tickets Resueltos" },
           { value: "15 / 15", label: "Hasura SPs" },
-          { value: "1,784 → 692", label: "Líneas God File" },
-          { value: "0 F5", label: "Hydration SSE" },
+          { value: "0 F5", label: "SSE HTTP/3" },
+          { value: "1,784 → 692", label: "Refactor SRP" },
         ],
         resolutions: [
           {
             id: "pinax-sse",
-            title: "Race Conditions y Fuga de Estado en SSE",
+            title: "Streaming SSE Resiliente a Cloudflare HTTP/3 (0 F5)",
             tag: "Real-Time · SSE",
             symptom:
-              "Al cambiar rápido de pestaña o empresa, los eventos SSE de análisis IA se mezclaban con el documento activo o requerían recargar (F5).",
+              "Cortes de conexión por inactividad (error 524/QUIC), eventos mezclados entre pestañas (<1s race conditions) y necesidad de recargar (F5) tras procesos largos.",
             rootCause:
-              "Suscripciones duplicadas sin cola serializada ni aislamiento por identificador de análisis/subdocumento.",
-            fix: "Implementé un motor SSE multi-suscriptor con cola de hidratación serializada y limpieza determinista de estado al cambiar contexto.",
+              "Ausencia de latidos Keep-Alive, canales no aislados por UUID/jobId y listeners concurrentes sin cola serializada.",
+            fix: "Construí un túnel SSE dual (jobId + UUID), Keep-Alive cada 15s + cabeceras anti-buffering, fan-out multi-suscriptor resistente a HMR y cola serializada (openTabsQueue) con limpieza determinista.",
             outcome:
-              "Actualización en vivo 100% consistente entre n8n y UI con cero recargas manuales (0 F5).",
+              "Hidratación reactiva en vivo de extremo a extremo sin recargas manuales (0 F5) ni State Bleed.",
+          },
+          {
+            id: "pinax-zero-trust",
+            title: "Seguridad BFF Zero-Trust & Cero Secretos en Cliente",
+            tag: "Security · BFF",
+            symptom:
+              "Endpoints internos sin verificación uniforme de sesión y credenciales heredadas en capa cliente.",
+            rootCause:
+              "Falta de guardia centralizada en el BFF de Next.js y ausencia de validación criptográfica en webhooks.",
+            fix: "Implementé cookies HttpOnly, guardia centralizada (requireSession / requireAdmin), validación HMAC en tiempo constante (crypto.timingSafeEqual), mitigación anti-path-traversal y purga total de secretos en cliente/Docker.",
+            outcome:
+              "100% de rutas críticas protegidas con HTTP 401/403 y cero credenciales expuestas en el bundle.",
           },
           {
             id: "pinax-hasura",
-            title: "Exposición SQL Legacy & Seguridad Zero-Trust",
-            tag: "Security · BFF",
+            title: "Migración Hasura-First (15/15 Stored Procedures)",
+            tag: "Data · Hasura",
             symptom:
-              "Consultas SQL heredadas desde cliente y endpoints sin verificación uniforme de permisos.",
+              "+55 consultas SQL directas desde múltiples rutas API generando acoplamiento y caídas en cascada.",
             rootCause:
-              "Falta de capa BFF centralizada y dependencia de fallbacks directos sin contratos tipados.",
-            fix: "Migración Hasura-First hacia 15 Stored Procedures certificados en PostgreSQL 18, cookies HttpOnly, HMAC timingSafeEqual y guardia RBAC.",
+              "Acceso directo a tablas desde el servidor web sin contratos tipados ni catálogo unificado de errores.",
+            fix: "Migré la capa BFF hacia 15/15 Stored Procedures certificados vía Hasura GraphQL/REST con introspección JSONB cacheada, catálogo api_error_codes y cierre del 100% de fallbacks críticos P0 (10/10).",
             outcome:
-              "Cero exposición de credenciales/SQL en cliente y auditoría de acceso lista para entorno bancario.",
+              "Contratos deterministas de lectura/escritura y trazabilidad exacta entre Frontend, BD y n8n.",
+          },
+          {
+            id: "pinax-algoritmos",
+            title: "Aislamiento Determinista FNV-1a & O(N²) → Map",
+            tag: "Algorithms · Integrity",
+            symptom:
+              "Contaminación cruzada entre subdocumentos en distintas escalas monetarias, cálculos O(N²) y reportes sin trazabilidad de descuadres.",
+            rootCause:
+              "Cachés sin hash de contenido y agrupaciones por texto plano en lugar de linaje jerárquico.",
+            fix: "Diseñé particionamiento por SubdocumentUnit, indexación recursiva de linaje N-niveles, caché determinista con hash FNV-1a, optimización O(N²) → Map y exportación Excel con fórmulas dinámicas.",
+            outcome:
+              "Cero mezcla entre subdocumentos, cuadres auditables al centavo y renderizado fluido.",
           },
           {
             id: "pinax-refactor",
-            title: "God Files & 683 Errores de Build/Lint",
-            tag: "Architecture · DX",
+            title: "Refactor SRP (1,784 → 692L), Nginx Gateway & Equipo",
+            tag: "Architecture · Infra",
             symptom:
-              "DocumentViewer superaba 1,784 líneas, dificultando mantener reglas contables por sector y bloqueando builds estrictos.",
+              "Monolitos difíciles de mantener, prop drilling, CSS roto en modo oscuro y errores acumulados bloqueando builds estrictos.",
             rootCause:
-              "Lógica de negocio, estado de UI y renderizado acoplados en un único archivo monolítico.",
-            fix: "Descompuse el visor en hooks y módulos especializados (1,784 → 692 líneas), con adaptadores multi-sector y tipado estricto.",
+              "Lógica de hidratación, estado y UI acopladas en un único archivo junto a configuración fragmentada.",
+            fix: "Descompuse el visor en Context + hooks (1,784 → 692L), creé adaptadores multi-sector y tokens CSS multi-marca, monté Nginx Gateway + Docker Linux y certifiqué E2E en 4 capas con el equipo.",
             outcome:
-              "683 errores de ESLint reducidos a 0 y build de producción limpio de 58/58 rutas.",
+              "Build estricto 58/58 rutas con 0 errores, arquitectura escalable y despliegue unificado en producción.",
           },
         ],
         architectureFlow: [
@@ -343,57 +367,81 @@ export const EXPERIENCE_PROJECTS: Record<Locale, ProjectItem[]> = {
       title: "PINAX Financial AI Platform",
       subtitle: "Obeltech C.A. Team · Current Employment",
       summary:
-        "Enterprise financial platform where I lead the Next.js Frontend/BFF layer, Hasura-First migration, live SSE streaming, and n8n AI agent workflows.",
+        "Enterprise financial platform where I own the Next.js Frontend/BFF layer inside a 4-tier engineering team—closing 45+ production issues across Zero-Trust security, Hasura-First (15/15 SPs), and resilient SSE streaming.",
       imageSrc: "/images/project-pinax.jpg",
       imageAlt: "Financial AI architecture and data pipeline diagram",
       tags: ["Next.js", "TypeScript", "Hasura", "SSE", "n8n"],
       badge: "Current job · Private",
-      actionLabel: "Explore Impact & Issues",
+      actionLabel: "Explore 45+ Issues & Impact",
       caseStudy: {
         challenge:
-          "Process multi-year financial statements in real time without UI race conditions, eliminating client-side SQL exposure, legacy technical debt, and cross-document state bleed.",
+          "Coordinate real-time AI and document pipelines across Next.js BFF, Hasura GraphQL, FastAPI, and n8n without UI race conditions, cross-document state bleed, or client-side secret/SQL exposure.",
         metrics: [
-          { value: "683 → 0", label: "ESLint Errors" },
+          { value: "45+", label: "Issues Resolved" },
           { value: "15 / 15", label: "Hasura SPs" },
-          { value: "1,784 → 692", label: "God File Lines" },
-          { value: "0 F5", label: "SSE Hydration" },
+          { value: "0 F5", label: "HTTP/3 SSE" },
+          { value: "1,784 → 692", label: "SRP Refactor" },
         ],
         resolutions: [
           {
             id: "pinax-sse",
-            title: "SSE Race Conditions & Cross-Tab State Bleed",
+            title: "HTTP/3-Resilient Dual SSE Streaming (0 F5)",
             tag: "Real-Time · SSE",
             symptom:
-              "Rapidly switching tabs or entities mixed incoming AI stream events or forced manual page refreshes (F5).",
+              "Idle stream drops (524/QUIC), cross-tab race conditions (<1s), and manual browser reloads (F5) after long AI jobs.",
             rootCause:
-              "Duplicate event listeners without a serialized hydration queue or deterministic entity scoping.",
-            fix: "Engineered a multi-subscriber SSE manager with serialized hydration queue and deterministic state cleanup.",
+              "Missing Keep-Alive heartbeats, unscoped event streams, and concurrent listeners without a serialized queue.",
+            fix: "Built a dual SSE tunnel (jobId + UUID), 15s Keep-Alive + anti-buffering headers, HMR-safe multi-subscriber fan-out, and serialized openTabsQueue hydration.",
             outcome:
-              "100% consistent live UI updates between n8n and Next.js with zero manual reloads.",
+              "End-to-end reactive live UI updates with zero manual reloads (0 F5) and zero state bleed.",
+          },
+          {
+            id: "pinax-zero-trust",
+            title: "Zero-Trust BFF & Client Secret Purge",
+            tag: "Security · BFF",
+            symptom:
+              "Unprotected internal endpoints and legacy credential references near client code.",
+            rootCause:
+              "Lack of centralized BFF session guards and constant-time webhook signature checks.",
+            fix: "Enforced HttpOnly sessions, centralized requireSession/requireAdmin guards, timingSafeEqual HMAC checks, path-traversal sanitization, and full secret purge from client/Docker.",
+            outcome:
+              "100% of critical endpoints protected (HTTP 401/403) with zero client bundle secrets.",
           },
           {
             id: "pinax-hasura",
-            title: "Legacy SQL Exposure & Zero-Trust Hardening",
-            tag: "Security · BFF",
+            title: "Hasura-First Migration (15/15 Stored Procedures)",
+            tag: "Data · Hasura",
             symptom:
-              "Legacy direct DB queries and inconsistent permission enforcement across routes.",
+              "55+ direct SQL queries across API routes creating tight coupling and cascading failures.",
             rootCause:
-              "Missing centralized BFF boundary and untyped fallback endpoints.",
-            fix: "Executed a Hasura-First migration to 15 certified PostgreSQL 18 Stored Procedures, HttpOnly cookies, timingSafeEqual HMAC, and RBAC guards.",
+              "Direct DB access from route handlers without typed contracts or standardized error codes.",
+            fix: "Migrated BFF reads/writes to 15/15 certified Hasura Stored Procedures with cached JSONB introspection, api_error_codes catalog, and 100% P0 fallback removal (10/10).",
             outcome:
-              "Zero client-side SQL/secret exposure and banking-grade audit readiness.",
+              "Deterministic data contracts and clean traceability across Frontend, DB, and n8n.",
+          },
+          {
+            id: "pinax-algoritmos",
+            title: "Deterministic FNV-1a Isolation & O(N²) → Map",
+            tag: "Algorithms · Integrity",
+            symptom:
+              "Cross-contamination between subdocuments in different monetary scales, O(N²) lookups, and opaque exports.",
+            rootCause:
+              "Content-blind caches and flat text matching instead of hierarchical parent lineage.",
+            fix: "Built SubdocumentUnit partitioning, N-level recursive lineage indexing, FNV-1a deterministic cache keys, O(N²) → Map optimization, and formula-driven Excel exports.",
+            outcome:
+              "Zero cross-document bleed, cent-accurate auditable totals, and fast rendering.",
           },
           {
             id: "pinax-refactor",
-            title: "God Files & 683 Lint/Build Blockers",
-            tag: "Architecture · DX",
+            title: "SRP Refactor (1,784 → 692L), Nginx Gateway & Team",
+            tag: "Architecture · Infra",
             symptom:
-              "DocumentViewer exceeded 1,784 lines, blocking strict builds and slowing sector adapter updates.",
+              "Monolithic components, prop drilling, broken dark-mode overrides, and lint/build debt.",
             rootCause:
-              "Business logic, UI state, and presentation tightly coupled in a single monolith.",
-            fix: "Decomposed into focused hooks and adapters (1,784 → 692 lines) with strict TypeScript enforcement.",
+              "Hydration, state, and presentation tightly coupled alongside fragmented routing.",
+            fix: "Decomposed viewer into Context + hooks (1,784 → 692L), added multi-sector adapters and multi-brand CSS tokens, deployed Nginx Gateway + Docker, and ran 4-tier E2E QA.",
             outcome:
-              "Reduced 683 ESLint errors to 0 across 58/58 clean production routes.",
+              "Strict 58/58 route production builds with 0 errors and unified gateway deployment.",
           },
         ],
         architectureFlow: [

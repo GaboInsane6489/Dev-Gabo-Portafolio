@@ -31,7 +31,7 @@ export function Footer() {
 
   return (
     <footer className="border-t border-[#E7E2D8] bg-[#FBF8F3]/75 backdrop-blur-xs transition-colors duration-300 dark:border-violet-400/15 dark:bg-[#0B0D1A]/85 print:hidden">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-6 pb-16 pt-4 sm:flex-row sm:py-4 sm:pr-36">
+      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-6 pb-24 pt-4 md:flex-row md:py-4 md:pr-36">
         <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-stone-500 dark:text-slate-400">
           <span className="inline-flex items-center gap-1.5 font-medium text-stone-800 dark:text-violet-100">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />

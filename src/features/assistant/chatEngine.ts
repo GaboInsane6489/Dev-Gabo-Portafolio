@@ -100,16 +100,20 @@ export function generateAssistantReply(
     q.includes("pinax") ||
     q.includes("actual") ||
     q.includes("current") ||
+    q.includes("45") ||
+    q.includes("issue") ||
+    q.includes("equipo") ||
+    q.includes("team") ||
     (lastTopic === "experience" && (q.includes("mas") || q.includes("more") || q.includes("detalle")))
   ) {
     return {
       topic: "obeltech",
       text: isEn
-        ? "At Obeltech C.A. (current role), I engineer the Next.js BFF & Frontend layer for PINAX: migrated 15/15 Stored Procedures to Hasura, reduced 683 ESLint errors to 0, refactored 1,784L God Files down to 692L, and built a serialized SSE engine for real-time AI analysis."
-        : "En Obeltech C.A. (empleo actual) lidero la capa Frontend/BFF en Next.js para PINAX: migré 15/15 Stored Procedures en Hasura, reduje 683 errores ESLint a 0, refactoricé God Files de 1,784 a 692 líneas e implementé un motor SSE serializado para análisis IA en vivo.",
+        ? "At Obeltech C.A. (current role), I own the Next.js Frontend/BFF layer inside a 4-tier engineering team, resolving 45+ production issues: Zero-Trust HttpOnly/HMAC/RBAC hardening, 15/15 Hasura Stored Procedures migration, HTTP/3-resilient dual SSE streaming (0 F5), deterministic FNV-1a/O(N²)→Map isolation, 1,784→692L refactoring, and Nginx Gateway deployment."
+        : "En Obeltech C.A. (empleo actual) lidero la capa Frontend/BFF en Next.js dentro de un equipo de 4 capas (Backend, BD, IA/n8n y UI), resolviendo +45 incidencias en producción: seguridad Zero-Trust (HttpOnly/HMAC/RBAC), migración de 15/15 Stored Procedures en Hasura, streaming SSE resiliente a HTTP/3 (0 F5), caché FNV-1a / O(N²)→Map, refactor de 1,784→692L y montaje de Nginx Gateway.",
       links: [
         {
-          label: isEn ? "Explore PINAX Case & Issues" : "Ver Logros & Issues en PINAX",
+          label: isEn ? "Explore Obeltech Case & Issues" : "Ver Logros & Issues (Obeltech)",
           href: "/experiencia/pinax-platform",
         },
         {

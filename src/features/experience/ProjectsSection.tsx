@@ -121,13 +121,17 @@ export function ProjectsSection() {
             {items.map((project) => (
               <StaggerItem key={project.id} className="h-full">
                 <SpotlightCard className="h-full">
-                  <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[#E7E2D8] bg-[#FBF8F3] dark:border-violet-400/15 dark:bg-[#121528]">
+                  <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[#E7E2D8] bg-[#FBF8F3] dark:border-violet-400/20 dark:bg-[#0B0D1A]">
                     <Image
                       src={project.imageSrc}
                       alt={project.imageAlt}
                       fill
                       sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      className="object-cover mix-blend-multiply transition-all duration-500 ease-out group-hover:scale-[1.03] dark:invert dark:hue-rotate-180 dark:mix-blend-screen dark:opacity-90"
+                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] dark:brightness-90 dark:contrast-105"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-stone-900/25 via-transparent to-transparent dark:from-[#0B0D1A]/70 dark:via-violet-950/15"
                     />
                   </div>
 

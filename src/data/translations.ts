@@ -70,7 +70,7 @@ export const TRANSLATIONS: Record<Locale, LocalizedContent> = {
         "Next.js & BFF Architect",
         "AI & n8n Automation",
       ],
-      bio: "Construyo plataformas web modulares, seguras y de alto rendimiento. Actualmente desarrollo arquitecturas empresariales con Next.js, TypeScript, Hasura GraphQL e integración de agentes de IA en Obeltech.",
+      bio: "Construyo plataformas web modulares, seguras y de alto rendimiento. En Obeltech lidero la arquitectura Frontend/BFF con Next.js, TypeScript, Hasura (15/15 Stored Procedures), streaming SSE resiliente e integración de agentes IA.",
       hireCta: "Contratar",
       cvCta: "Descargar CV",
       cvPreviewCta: "Ver CV",
@@ -79,7 +79,7 @@ export const TRANSLATIONS: Record<Locale, LocalizedContent> = {
     },
     about: {
       title: "Acerca de Mí",
-      bio: "Ingeniero de Software Junior y estudiante de Ingeniería en Informática en el IUJO (Caracas). En mi día a día en Obeltech C.A. lidero la capa Frontend/BFF, migración hacia Stored Procedures en Hasura, pipelines en tiempo real con Server-Sent Events (SSE) y blindaje Zero-Trust, además de experiencia previa en entornos de alto tráfico (+20k usuarios diarios).",
+      bio: "Ingeniero de Software y estudiante de Ingeniería en Informática en el IUJO (Caracas). En Obeltech C.A. lidero la capa Frontend/BFF en Next.js sobre una arquitectura de 4 capas (n8n/IA, Hasura, PostgreSQL y UI), habiendo resuelto +45 incidencias críticas en producción: seguridad Zero-Trust, migración a 15/15 Stored Procedures, streaming SSE resiliente a HTTP/3 y optimización algorítmica de datos. Previamente desarrollé sistemas de economía en tiempo real para +20k usuarios diarios.",
       experienceHeading: "Experiencia",
       educationHeading: "Educación",
       skillsHeading: "Habilidades Técnicas",
@@ -91,11 +91,11 @@ export const TRANSLATIONS: Record<Locale, LocalizedContent> = {
           period: "Ago. 2026 – Actualidad",
           location: "Caracas · Híbrido",
           description:
-            "Responsable de la capa Frontend/BFF (Next.js, TypeScript, Tailwind) e integración end-to-end del ecosistema financiero PINAX con Hasura, FastAPI y n8n.",
+            "Responsable de la capa Frontend/BFF (Next.js, TypeScript, Tailwind) en coordinación directa con Backend, BD e IA/n8n, resolviendo +45 incidencias críticas en producción.",
           highlights: [
-            "Migración Hasura-First con 15/15 Stored Procedures certificados y eliminación de fallbacks legacy.",
-            "Reducción de 683 errores de ESLint a 0 y descomposición modular de componentes críticos (1,784 → 692 líneas).",
-            "Seguridad Zero-Trust en BFF (cookies HttpOnly, validación HMAC timingSafeEqual y control RBAC).",
+            "Seguridad Zero-Trust BFF (cookies HttpOnly, HMAC timingSafeEqual, RBAC) y migración Hasura-First de 15/15 Stored Procedures.",
+            "Streaming SSE dual resiliente a Cloudflare HTTP/3 (Keep-Alive 15s, cola serializada) eliminando race conditions y recargas (0 F5).",
+            "Aislamiento determinista (FNV-1a, O(N²) → Map), descomposición de monolito (1,784 → 692L), Nginx Gateway y build estricto 58/58.",
           ],
         },
         {
@@ -199,7 +199,7 @@ export const TRANSLATIONS: Record<Locale, LocalizedContent> = {
         "Next.js & BFF Architect",
         "AI & n8n Automation",
       ],
-      bio: "I build modular, secure, high-performance web platforms. Currently engineering enterprise architectures with Next.js, TypeScript, Hasura GraphQL, and AI agent pipelines at Obeltech.",
+      bio: "I build modular, secure, high-performance web platforms. At Obeltech, I lead the Next.js Frontend/BFF architecture with TypeScript, Hasura (15/15 Stored Procedures), resilient SSE streaming, and AI agent workflows.",
       hireCta: "Hire Me",
       cvCta: "Download CV",
       cvPreviewCta: "View CV",
@@ -208,7 +208,7 @@ export const TRANSLATIONS: Record<Locale, LocalizedContent> = {
     },
     about: {
       title: "About Me",
-      bio: "Junior Software Engineer and Computer Engineering student at IUJO (Caracas). Day-to-day at Obeltech C.A. I own the Frontend/BFF layer, Hasura Stored Procedure migrations, real-time Server-Sent Events (SSE) pipelines, and Zero-Trust hardening—backed by production experience on high-traffic platforms (+20k daily users).",
+      bio: "Software Engineer and Computer Engineering student at IUJO (Caracas). At Obeltech C.A. I own the Next.js Frontend/BFF layer within a 4-tier architecture (AI/n8n, Hasura, PostgreSQL, UI), resolving 45+ production issues across Zero-Trust security, 15/15 Stored Procedures migration, HTTP/3-resilient SSE streaming, and algorithmic data isolation—backed by prior high-traffic experience (20k+ DAU).",
       experienceHeading: "Experience",
       educationHeading: "Education",
       skillsHeading: "Technical Skills",
@@ -220,11 +220,11 @@ export const TRANSLATIONS: Record<Locale, LocalizedContent> = {
           period: "Aug 2026 – Present",
           location: "Caracas · Hybrid",
           description:
-            "Leading the Frontend/BFF layer (Next.js, TypeScript, Tailwind) and end-to-end integration of the PINAX financial ecosystem with Hasura, FastAPI, and n8n.",
+            "Owning the Frontend/BFF layer (Next.js, TypeScript, Tailwind) in tight 4-layer coordination with Backend, DB, and AI/n8n engineers—resolving 45+ production issues.",
           highlights: [
-            "Hasura-First migration across 15/15 certified Stored Procedures, removing legacy direct DB fallbacks.",
-            "Reduced 683 ESLint errors to 0 and modularized core God Files (1,784 → 692 lines).",
-            "Zero-Trust BFF hardening with HttpOnly sessions, timingSafeEqual HMAC webhooks, and RBAC.",
+            "Zero-Trust BFF hardening (HttpOnly sessions, timingSafeEqual HMAC, RBAC) and Hasura-First migration across 15/15 Stored Procedures.",
+            "HTTP/3-resilient dual SSE tunnel (15s Keep-Alive, serialized queue) eliminating race conditions and manual reloads (0 F5).",
+            "Deterministic data isolation (FNV-1a cache, O(N²) → Map), monolith decomposition (1,784 → 692L), Nginx Gateway, and strict 58/58 builds.",
           ],
         },
         {

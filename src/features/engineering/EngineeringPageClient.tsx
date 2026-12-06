@@ -102,12 +102,12 @@ const BLUEPRINTS: BlueprintSpec[] = [
     pillars: [
       {
         code: "01",
-        titleEs: "Cola Serializada SSE",
-        titleEn: "Serialized SSE Queue",
+        titleEs: "Túnel Dual SSE & Keep-Alive 15s",
+        titleEn: "Dual SSE Tunnel & 15s Keep-Alive",
         detailEs:
-          "Fan-out multi-suscriptor que procesa eventos por orden de llegada e id de documento sin pisar estado activo.",
+          "Escucha paralela por jobId y UUID con latidos cada 15s, cabeceras anti-buffering (HTTP/3 QUIC) y cola serializada sin recargas (0 F5).",
         detailEn:
-          "Multi-subscriber fan-out processing events in order scoped by document ID without overwriting active state.",
+          "Parallel jobId + UUID stream listening with 15s Keep-Alive heartbeats, anti-buffering headers (HTTP/3 QUIC), and serialized queue (0 F5).",
       },
       {
         code: "02",
@@ -161,12 +161,12 @@ const BLUEPRINTS: BlueprintSpec[] = [
       },
       {
         code: "02",
-        titleEs: "0 Errores tsc & ESLint",
-        titleEn: "0 tsc & ESLint Errors",
+        titleEs: "Caché FNV-1a & O(N²) → Map",
+        titleEn: "FNV-1a Cache & O(N²) → Map",
         detailEs:
-          "Verificación automática de tipos, reglas estrictas y builds de producción reproducibles con Docker/Nginx.",
+          "Particionamiento por unidad lógica de subdocumento, hash determinista de contenido e indexación Map de complejidad lineal.",
         detailEn:
-          "Strict typechecking, lint gates, and reproducible Docker/Nginx production builds.",
+          "Logical subdocument partitioning, deterministic content hashing, and linear Map indexing.",
       },
       {
         code: "03",
