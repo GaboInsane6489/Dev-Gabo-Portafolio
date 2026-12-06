@@ -29,33 +29,33 @@ export function ExperienceDetailClient({ slug }: ExperienceDetailClientProps) {
   if (!project) return null;
 
   return (
-    <section className="py-28 sm:py-32">
+    <section className="pb-12 pt-20 sm:pb-14 sm:pt-24">
       <div className="mx-auto max-w-5xl px-6">
         <Link
           href="/experiencia"
-          className="inline-flex items-center gap-2 rounded-full border border-[#E7E2D8] bg-white px-4 py-2 text-xs font-semibold text-stone-700 transition-colors hover:border-amber-600 hover:text-stone-950 dark:border-violet-400/20 dark:bg-[#121528] dark:text-violet-100 dark:hover:border-violet-400"
+          className="inline-flex items-center gap-2 rounded-full border border-[#E7E2D8] bg-white px-3.5 py-1.5 text-xs font-semibold text-stone-700 transition-colors hover:border-amber-600 hover:text-stone-950 dark:border-violet-400/20 dark:bg-[#121528] dark:text-violet-100 dark:hover:border-violet-400"
         >
           <ArrowLeft size={14} />
           <span>{isEn ? "Back to Experience" : "Volver a Experiencia"}</span>
         </Link>
 
-        <div className="mt-8 grid items-center gap-8 lg:grid-cols-12">
-          <div className="space-y-4 lg:col-span-7">
-            <span className="inline-block rounded-full border border-[#E7E2D8] bg-white px-3 py-1 font-mono text-[11px] font-medium text-amber-700 dark:border-violet-400/25 dark:bg-[#121528] dark:text-violet-300">
+        <div className="mt-5 grid items-center gap-6 lg:grid-cols-12">
+          <div className="space-y-3 lg:col-span-7">
+            <span className="inline-block rounded-full border border-[#E7E2D8] bg-white px-3 py-0.5 font-mono text-[11px] font-medium text-amber-700 dark:border-violet-400/25 dark:bg-[#121528] dark:text-violet-300">
               {project.badge}
             </span>
-            <h1 className="text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl dark:text-violet-50">
+            <h1 className="text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl dark:text-violet-50">
               {project.title}
             </h1>
             <p className="font-mono text-xs font-medium uppercase tracking-wider text-stone-500 dark:text-slate-400">
               {project.subtitle}
             </p>
-            <p className="text-base leading-relaxed text-stone-600 dark:text-slate-300">
+            <p className="text-sm leading-relaxed text-stone-600 sm:text-base dark:text-slate-300">
               {project.summary}
             </p>
-            <div className="flex flex-wrap gap-1.5 pt-2">
+            <div className="flex flex-wrap gap-1.5 pt-1">
               {project.tags.map((tag) => (
-                <TechBadge key={tag} label={tag} />
+                <TechBadge key={tag} label={tag} variant="compact" />
               ))}
             </div>
           </div>

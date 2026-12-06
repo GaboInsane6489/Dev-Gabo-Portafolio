@@ -77,8 +77,8 @@ export function CvDocument() {
   const isEn = locale === "en";
 
   return (
-    <main className="min-h-screen px-4 py-8 sm:py-12 print:bg-white print:p-0">
-      <div className="mx-auto mb-6 flex max-w-5xl flex-wrap items-center justify-between gap-3 print:hidden">
+    <main className="min-h-screen px-4 py-5 sm:py-7 print:bg-white print:p-0">
+      <div className="mx-auto mb-4 flex max-w-5xl flex-wrap items-center justify-between gap-3 print:hidden">
         <Link
           href="/"
           className="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-4 py-2 text-xs font-semibold text-neutral-700 shadow-xs transition-colors hover:border-neutral-950 hover:text-neutral-950 dark:border-neutral-800 dark:bg-[#0D0F14] dark:text-neutral-200 dark:hover:border-neutral-600 dark:hover:text-white"
@@ -118,7 +118,7 @@ export function CvDocument() {
       </div>
 
       <article className="mx-auto max-w-5xl overflow-hidden rounded-3xl border border-neutral-200/90 bg-white shadow-[0_24px_60px_-28px_rgba(0,0,0,0.12)] dark:border-neutral-800/90 dark:bg-[#0D0F14] dark:shadow-[0_24px_60px_-24px_rgba(0,0,0,0.6),inset_0_1px_0_rgba(255,255,255,0.06)] print:max-w-none print:rounded-none print:border-0 print:bg-white print:text-neutral-950 print:shadow-none">
-        <header className="border-b border-neutral-200/80 bg-neutral-50/70 px-8 py-8 sm:px-10 dark:border-neutral-800/80 dark:bg-[#090B10] print:border-neutral-200 print:bg-white print:px-0 print:py-4">
+        <header className="border-b border-neutral-200/80 bg-neutral-50/70 px-6 py-5 sm:px-8 sm:py-6 dark:border-neutral-800/80 dark:bg-[#090B10] print:border-neutral-200 print:bg-white print:px-0 print:py-4">
           <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div className="flex items-center gap-4">
               <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-neutral-950 font-mono text-sm font-bold tracking-tight text-white dark:bg-blue-600 print:bg-neutral-950 print:text-white">

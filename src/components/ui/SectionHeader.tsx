@@ -16,11 +16,11 @@ export function SectionHeader({
 
   return (
     <div className={`max-w-2xl ${alignmentClass}`}>
-      <HeadingTag className="text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl dark:text-violet-50">
+      <HeadingTag className="text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl dark:text-violet-50">
         {title}
       </HeadingTag>
       {subtitle ? (
-        <p className="mt-3 text-base text-stone-500 sm:text-lg dark:text-slate-400">
+        <p className="mt-2 text-sm text-stone-500 sm:text-base dark:text-slate-400">
           {subtitle}
         </p>
       ) : null}

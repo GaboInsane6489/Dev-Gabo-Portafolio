@@ -79,7 +79,7 @@ export function TypewriterRole({
 
   return (
     <p
-      className="min-h-[2.25rem] text-xl font-semibold tracking-tight text-stone-800 sm:text-2xl dark:text-violet-100"
+      className="min-h-[1.75rem] text-lg font-semibold tracking-tight text-stone-800 sm:text-xl dark:text-violet-100"
       aria-live="polite"
     >
       <span>{displayedText}</span>

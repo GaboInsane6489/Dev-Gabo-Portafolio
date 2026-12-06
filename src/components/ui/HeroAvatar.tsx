@@ -71,7 +71,7 @@ export function HeroAvatar({
           rotateY,
           transformPerspective: 900,
         }}
-        className="group relative aspect-square w-full max-w-[350px] will-change-transform sm:max-w-[390px]"
+        className="group relative aspect-square w-full max-w-[290px] will-change-transform sm:max-w-[330px] lg:max-w-[355px]"
       >
         <div
           aria-hidden="true"

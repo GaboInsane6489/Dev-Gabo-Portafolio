@@ -24,22 +24,22 @@ export function HeroSection() {
     <>
       <section
         id="inicio"
-        className="mx-auto flex min-h-[calc(100vh-5rem)] max-w-6xl items-center px-6 pb-16 pt-28 sm:pt-32"
+        className="mx-auto flex min-h-[calc(100vh-4.5rem)] max-w-6xl items-center px-6 pb-8 pt-20 sm:pb-10 sm:pt-24"
       >
-        <div className="grid w-full items-center gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="grid w-full items-center gap-8 lg:grid-cols-12 lg:gap-10">
           <m.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
-            className="space-y-6 lg:col-span-7"
+            className="space-y-4 lg:col-span-7"
           >
-            <div className="inline-flex items-center gap-2 rounded-full border border-[#E7E2D8] bg-white/80 px-3.5 py-1.5 font-mono text-[11px] font-medium text-stone-600 shadow-2xs dark:border-violet-400/20 dark:bg-[#121528]/80 dark:text-violet-200">
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#E7E2D8] bg-white/80 px-3 py-1 font-mono text-[11px] font-medium text-stone-600 shadow-2xs dark:border-violet-400/20 dark:bg-[#121528]/80 dark:text-violet-200">
               <span className="h-2 w-2 rounded-full bg-emerald-500" />
               <span>{copy.location}</span>
             </div>
 
-            <div className="space-y-3">
-              <h1 className="text-4xl font-bold tracking-tight text-stone-900 sm:text-5xl lg:text-6xl dark:text-violet-50">
+            <div className="space-y-2">
+              <h1 className="text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl lg:text-5xl dark:text-violet-50">
                 {copy.greeting}{" "}
                 <span className="text-amber-700/80 dark:text-violet-300">
                   {PROFILE_DATA.firstName}
@@ -48,7 +48,7 @@ export function HeroSection() {
               <TypewriterRole roles={copy.roles} />
             </div>
 
-            <p className="max-w-xl text-base leading-relaxed text-stone-600 sm:text-lg dark:text-slate-300">
+            <p className="max-w-xl text-sm leading-relaxed text-stone-600 sm:text-base dark:text-slate-300">
               {copy.bio}
             </p>
 
@@ -67,26 +67,26 @@ export function HeroSection() {
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 pt-1">
+            <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
               <button
                 type="button"
                 onClick={() => setIsContactOpen(true)}
-                className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-stone-900 px-5 py-3 text-sm font-semibold text-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-stone-800 hover:shadow-md active:scale-[0.98] dark:bg-violet-400 dark:text-[#0B0D1A] dark:hover:bg-violet-300"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-stone-900 px-4 py-2.5 text-xs font-semibold text-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-stone-800 hover:shadow-md active:scale-[0.98] sm:text-sm dark:bg-violet-400 dark:text-[#0B0D1A] dark:hover:bg-violet-300"
               >
-                <Plus size={16} strokeWidth={2.2} />
+                <Plus size={15} strokeWidth={2.2} />
                 <span>{copy.hireCta}</span>
               </button>
 
               <Link
                 href="/cv"
-                className="inline-flex items-center gap-2 rounded-xl border border-[#D6CFC3] bg-white px-5 py-3 text-sm font-semibold text-stone-800 transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-600 hover:shadow-xs active:scale-[0.98] dark:border-violet-400/25 dark:bg-[#121528] dark:text-violet-100 dark:hover:border-violet-400"
+                className="inline-flex items-center gap-2 rounded-xl border border-[#D6CFC3] bg-white px-4 py-2.5 text-xs font-semibold text-stone-800 transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-600 hover:shadow-xs active:scale-[0.98] sm:text-sm dark:border-violet-400/25 dark:bg-[#121528] dark:text-violet-100 dark:hover:border-violet-400"
               >
-                <FileText size={16} strokeWidth={2} />
+                <FileText size={15} strokeWidth={2} />
                 <span>{copy.cvPreviewCta}</span>
               </Link>
             </div>
 
-            <div className="space-y-2.5 pt-2">
+            <div className="space-y-2 pt-1">
               <p className="font-mono text-[11px] font-semibold uppercase tracking-widest text-stone-400 dark:text-slate-500">
                 {copy.followLabel}
               </p>

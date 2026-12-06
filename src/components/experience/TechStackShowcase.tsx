@@ -200,7 +200,7 @@ export function TechStackShowcase() {
       : TECH_ITEMS.filter((item) => item.layer === activeLayer);
 
   return (
-    <div className="mt-10 space-y-6">
+    <div className="mt-6 space-y-4">
       {/* Filtros por capa arquitectónica */}
       <div className="relative z-0 flex flex-wrap items-center justify-center gap-1.5">
         {layers.map((layer) => {
@@ -237,14 +237,14 @@ export function TechStackShowcase() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -6 }}
           transition={{ duration: 0.2 }}
-          className="rounded-2xl border border-[#E7E2D8] bg-white/90 p-5 shadow-2xs backdrop-blur-xs dark:border-violet-400/25 dark:bg-[#121528]/90 dark:shadow-[inset_0_1px_0_rgba(167,139,250,0.12)]"
+          className="rounded-2xl border border-[#E7E2D8] bg-white/90 px-4 py-3.5 shadow-2xs backdrop-blur-xs dark:border-violet-400/25 dark:bg-[#121528]/90 dark:shadow-[inset_0_1px_0_rgba(167,139,250,0.12)]"
         >
-          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-            <div className="flex items-start gap-3.5">
-              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#E7E2D8] bg-[#FBF8F3] dark:border-violet-400/25 dark:bg-[#0B0D1A]">
+          <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+            <div className="flex items-start gap-3">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#E7E2D8] bg-[#FBF8F3] dark:border-violet-400/25 dark:bg-[#0B0D1A]">
                 <TechLogo
                   name={selectedTech.name}
-                  className={`h-6 w-6 ${selectedTech.accent}`}
+                  className={`h-5 w-5 ${selectedTech.accent}`}
                 />
               </div>
               <div>
@@ -273,7 +273,7 @@ export function TechStackShowcase() {
       {/* Grid interactivo de tecnologías con micro-animaciones */}
       <m.div
         layout
-        className="grid grid-cols-2 gap-3.5 sm:grid-cols-3 md:grid-cols-4"
+        className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4"
       >
         <AnimatePresence>
           {filteredItems.map((tech, index) => {
@@ -294,15 +294,15 @@ export function TechStackShowcase() {
                 whileHover={{ y: -4 }}
                 whileTap={{ scale: 0.97 }}
                 onClick={() => setSelectedTech(tech)}
-                className={`group relative flex cursor-pointer flex-col items-start overflow-hidden rounded-2xl border p-5 text-left transition-all duration-300 ${tech.glow} ${
+                className={`group relative flex cursor-pointer flex-col items-start overflow-hidden rounded-2xl border p-3.5 sm:p-4 text-left transition-all duration-300 ${tech.glow} ${
                   isSelected
                     ? "border-amber-600/80 bg-white ring-1 ring-amber-600/20 dark:border-violet-400 dark:bg-[#161A33] dark:ring-violet-400/30"
                     : "border-[#E7E2D8] bg-white/85 hover:border-stone-300 dark:border-violet-400/15 dark:bg-[#121528]/80 dark:hover:border-violet-400/40"
                 }`}
               >
                 <div className="flex w-full items-center justify-between">
-                  <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-[#E7E2D8] bg-[#FBF8F3] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3 dark:border-violet-400/20 dark:bg-[#0B0D1A]">
-                    <TechLogo name={tech.name} className={`h-6 w-6 ${tech.accent}`} />
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#E7E2D8] bg-[#FBF8F3] transition-transform duration-300 group-hover:scale-110 group-hover:-rotate-3 dark:border-violet-400/20 dark:bg-[#0B0D1A]">
+                    <TechLogo name={tech.name} className={`h-5 w-5 ${tech.accent}`} />
                   </div>
                   {isSelected ? (
                     <Sparkles
@@ -312,14 +312,14 @@ export function TechStackShowcase() {
                   ) : null}
                 </div>
 
-                <p className="mt-4 text-sm font-bold tracking-tight text-stone-900 dark:text-violet-50">
+                <p className="mt-2.5 text-sm font-bold tracking-tight text-stone-900 dark:text-violet-50">
                   {tech.name}
                 </p>
                 <p className="mt-0.5 font-mono text-[11px] text-stone-500 dark:text-slate-400">
                   {tech.category}
                 </p>
 
-                <span className="mt-3 inline-flex items-center rounded-md bg-[#FBF8F3] px-2 py-0.5 font-mono text-[10px] font-medium text-amber-800 dark:bg-[#0B0D1A] dark:text-violet-300">
+                <span className="mt-2 inline-flex items-center rounded-md bg-[#FBF8F3] px-2 py-0.5 font-mono text-[10px] font-medium text-amber-800 dark:bg-[#0B0D1A] dark:text-violet-300">
                   {isEn ? tech.contextEn : tech.contextEs}
                 </span>
               </m.button>

@@ -34,11 +34,11 @@ export function ServicesSection() {
   };
 
   return (
-    <section className="py-28 sm:py-32">
+    <section className="pb-12 pt-20 sm:pb-14 sm:pt-24">
       <div className="mx-auto max-w-6xl px-6">
         <SectionHeader title={copy.title} subtitle={copy.subtitle} />
 
-        <StaggerGroup className="mt-12 grid gap-7 md:grid-cols-3">
+        <StaggerGroup className="mt-6 grid gap-5 md:grid-cols-3">
           {copy.items.map((service) => (
             <StaggerItem key={service.id} className="h-full">
               <ServiceCard service={service} />
@@ -47,26 +47,26 @@ export function ServicesSection() {
         </StaggerGroup>
 
         {/* Contacto Directo (Formulario + Tarjetas sociales) */}
-        <div className="mt-16 grid gap-6 lg:grid-cols-12">
-          <SpotlightCard className="p-7 lg:col-span-7">
-            <h2 className="text-xl font-bold tracking-tight text-stone-900 dark:text-violet-50">
+        <div className="mt-8 grid gap-5 sm:mt-10 lg:grid-cols-12">
+          <SpotlightCard className="p-5 sm:p-6 lg:col-span-7">
+            <h2 className="text-lg font-bold tracking-tight text-stone-900 sm:text-xl dark:text-violet-50">
               {isEn ? "Send a Direct Message" : "Envíame un mensaje directo"}
             </h2>
-            <p className="mt-1.5 text-sm text-stone-600 dark:text-slate-300">
+            <p className="mt-1 text-xs text-stone-600 sm:text-sm dark:text-slate-300">
               {isEn
                 ? "Tell me about your project, team, or role and let's connect."
                 : "Cuéntame sobre tu proyecto, equipo o vacante y coordinamos."}
             </p>
 
-            <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-              <div className="grid gap-4 sm:grid-cols-2">
+            <form onSubmit={handleSubmit} className="mt-4 space-y-3">
+              <div className="grid gap-3 sm:grid-cols-2">
                 <input
                   type="text"
                   required
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder={isEn ? "Your Name" : "Tu nombre"}
-                  className="w-full rounded-xl border border-[#E7E2D8] bg-[#FBF8F3] px-4 py-2.5 text-sm text-stone-900 outline-none transition-colors placeholder:text-stone-400 focus:border-amber-600 dark:border-violet-400/20 dark:bg-[#0B0D1A] dark:text-violet-50 dark:placeholder:text-slate-500 dark:focus:border-violet-400"
+                  className="w-full rounded-xl border border-[#E7E2D8] bg-[#FBF8F3] px-3.5 py-2 text-xs text-stone-900 outline-none transition-colors placeholder:text-stone-400 focus:border-amber-600 sm:text-sm dark:border-violet-400/20 dark:bg-[#0B0D1A] dark:text-violet-50 dark:placeholder:text-slate-500 dark:focus:border-violet-400"
                 />
                 <input
                   type="email"
@@ -74,12 +74,12 @@ export function ServicesSection() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder={isEn ? "Your Email" : "Tu correo"}
-                  className="w-full rounded-xl border border-[#E7E2D8] bg-[#FBF8F3] px-4 py-2.5 text-sm text-stone-900 outline-none transition-colors placeholder:text-stone-400 focus:border-amber-600 dark:border-violet-400/20 dark:bg-[#0B0D1A] dark:text-violet-50 dark:placeholder:text-slate-500 dark:focus:border-violet-400"
+                  className="w-full rounded-xl border border-[#E7E2D8] bg-[#FBF8F3] px-3.5 py-2 text-xs text-stone-900 outline-none transition-colors placeholder:text-stone-400 focus:border-amber-600 sm:text-sm dark:border-violet-400/20 dark:bg-[#0B0D1A] dark:text-violet-50 dark:placeholder:text-slate-500 dark:focus:border-violet-400"
                 />
               </div>
 
               <textarea
-                rows={4}
+                rows={3}
                 required
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
@@ -88,12 +88,12 @@ export function ServicesSection() {
                     ? "How can I help your team?"
                     : "¿En qué puedo ayudar a tu equipo?"
                 }
-                className="w-full resize-none rounded-xl border border-[#E7E2D8] bg-[#FBF8F3] px-4 py-3 text-sm text-stone-900 outline-none transition-colors placeholder:text-stone-400 focus:border-amber-600 dark:border-violet-400/20 dark:bg-[#0B0D1A] dark:text-violet-50 dark:placeholder:text-slate-500 dark:focus:border-violet-400"
+                className="w-full resize-none rounded-xl border border-[#E7E2D8] bg-[#FBF8F3] px-3.5 py-2.5 text-xs text-stone-900 outline-none transition-colors placeholder:text-stone-400 focus:border-amber-600 sm:text-sm dark:border-violet-400/20 dark:bg-[#0B0D1A] dark:text-violet-50 dark:placeholder:text-slate-500 dark:focus:border-violet-400"
               />
 
               <button
                 type="submit"
-                className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-stone-900 px-6 py-3 text-sm font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-stone-800 active:scale-[0.98] dark:bg-violet-400 dark:text-[#0B0D1A] dark:hover:bg-violet-300"
+                className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-stone-900 px-5 py-2.5 text-xs font-semibold text-white transition-all duration-200 hover:-translate-y-0.5 hover:bg-stone-800 active:scale-[0.98] sm:text-sm dark:bg-violet-400 dark:text-[#0B0D1A] dark:hover:bg-violet-300"
               >
                 <Send size={15} />
                 <span>{isEn ? "Send Message" : "Enviar Mensaje"}</span>
