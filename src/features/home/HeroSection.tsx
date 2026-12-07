@@ -27,21 +27,21 @@ export function HeroSection() {
     <>
       <section
         id="inicio"
-        className="mx-auto flex min-h-[calc(100vh-4.5rem)] max-w-6xl items-center px-4 pb-6 pt-18 sm:px-6 sm:pb-10 sm:pt-24"
+        className="mx-auto flex min-h-[calc(100vh-4.5rem)] max-w-6xl items-center px-4 pb-5 pt-16 sm:px-6 sm:pb-8 sm:pt-20"
       >
         <div className="grid w-full items-center gap-6 lg:grid-cols-12 lg:gap-10">
           <m.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.3, ease: EASE_OUT_EXPO }}
-            className="space-y-4 lg:col-span-7"
+            className="space-y-3.5 lg:col-span-7"
           >
             <div className="inline-flex items-center gap-2 rounded-full border border-[#E7E2D8] bg-white/80 px-3 py-1 font-mono text-[11px] font-medium text-stone-600 shadow-2xs dark:border-violet-400/20 dark:bg-[#121528]/80 dark:text-violet-200">
               <span className="h-2 w-2 rounded-full bg-emerald-500" />
               <span>{copy.location}</span>
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-1.5">
               <h1 className="text-3xl font-bold tracking-tight text-stone-900 sm:text-4xl lg:text-5xl dark:text-violet-50">
                 {copy.greeting}{" "}
                 <span className="text-amber-700/80 dark:text-violet-300">
@@ -55,18 +55,49 @@ export function HeroSection() {
               {copy.bio}
             </p>
 
-            <div className="space-y-1 font-mono text-xs text-stone-500 dark:text-slate-400">
+            {/* Tira de prueba real (4 KPIs clicables) */}
+            <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+              {[
+                {
+                  label: isEn ? "42+ Prod Issues" : "42+ Issues Prod",
+                  href: "/experiencia/pinax-platform",
+                },
+                {
+                  label: "15/15 Hasura SPs",
+                  href: "/experiencia/pinax-platform",
+                },
+                {
+                  label: "0 F5 SSE HTTP/3",
+                  href: "/experiencia/pinax-platform",
+                },
+                {
+                  label: "+20k DAU",
+                  href: "/experiencia/harrypotterhead-core",
+                },
+              ].map((kpi) => (
+                <Link
+                  key={kpi.label}
+                  href={kpi.href}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-[#E7E2D8] bg-white/85 px-2.5 py-1 font-mono text-[11px] font-semibold text-stone-700 shadow-2xs transition-all duration-150 hover:-translate-y-0.5 hover:border-amber-600 hover:text-amber-800 dark:border-violet-400/25 dark:bg-[#121528]/90 dark:text-violet-200 dark:hover:border-violet-300 dark:hover:text-white"
+                >
+                  <span className="h-1.5 w-1.5 rounded-full bg-amber-600 dark:bg-violet-400" />
+                  <span>{kpi.label}</span>
+                </Link>
+              ))}
+            </div>
+
+            <div className="space-y-1 rounded-xl border border-[#E7E2D8]/80 bg-[#FBF8F3]/70 px-3 py-2 font-mono text-[11px] text-stone-600 dark:border-violet-400/15 dark:bg-[#121528]/60 dark:text-slate-300">
               <p>
                 <span className="text-amber-600 dark:text-violet-400">&gt;</span>{" "}
                 {isEn
-                  ? "currently building enterprise BFF & AI workflows @ Obeltech"
-                  : "desarrollando BFF empresarial & flujos IA @ Obeltech"}
+                  ? "shipped: Zero-Trust BFF, 15/15 Hasura SPs & dual SSE @ Obeltech"
+                  : "en producción: BFF Zero-Trust, 15/15 Hasura SPs y SSE dual @ Obeltech"}
               </p>
               <p>
                 <span className="text-amber-600 dark:text-violet-400">&gt;</span>{" "}
                 {isEn
-                  ? "open to remote full-stack & frontend opportunities"
-                  : "abierto a oportunidades remotas full-stack & frontend"}
+                  ? "status: open to remote Full-Stack & Frontend engineering roles"
+                  : "estado: disponible para roles remotos Full-Stack & Frontend"}
               </p>
             </div>
 
