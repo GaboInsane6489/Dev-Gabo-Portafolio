@@ -3,120 +3,169 @@
 <br />
 
 <a href="https://dev-gabo-portafolio.vercel.app">
-  <img src="public/images/fox-emblem.jpg" alt="Gabo Dev Fox Emblem" width="96" height="96" style="border-radius: 24px;" />
+  <img src="public/images/fox-emblem.jpg" alt="Gabo Dev Fox Emblem" width="104" height="104" />
 </a>
 
-<h1>Gabriel González — Software Engineer &amp; Full Stack Portfolio</h1>
+<h1>Gabriel González</h1>
 
 <p>
-  <strong>Next.js 16 · React 19 · Zero-Trust BFF · Real-Time AI &amp; SSE Pipelines</strong>
-</p>
-
-<p>
-  <a href="https://dev-gabo-portafolio.vercel.app">
-    <img src="https://img.shields.io/badge/Live_Demo-Vercel-0B0D1A?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo on Vercel" />
-  </a>
-  <img src="https://img.shields.io/badge/Next.js-16.5-000000?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js 16.5" />
-  <img src="https://img.shields.io/badge/React-19.3-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React 19.3" />
-  <img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 5" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-4.3-0F172A?style=for-the-badge&logo=tailwindcss&logoColor=38BDF8" alt="Tailwind CSS 4.3" />
-  <img src="https://img.shields.io/badge/Framer_Motion-15-18181B?style=for-the-badge&logo=framer&logoColor=A78BFA" alt="Framer Motion 15" />
-</p>
-
-<p>
-  <a href="https://dev-gabo-portafolio.vercel.app">🌐 Portfolio</a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://dev-gabo-portafolio.vercel.app/ingenieria">⚡ Engineering Lab</a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://dev-gabo-portafolio.vercel.app/experiencia">💼 Experience</a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://dev-gabo-portafolio.vercel.app/servicios">📬 Smart Brief</a>
-  &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="https://dev-gabo-portafolio.vercel.app/cv">📄 Web / PDF CV</a>
+  <strong>Software Engineer &amp; Full Stack Developer</strong><br />
+  <sub>Next.js 16.5 · React 19.3 · TypeScript 5 · Zero-Trust BFF · Real-Time AI &amp; SSE Pipelines</sub>
 </p>
 
 <br />
 
+<p>
+  <a href="https://dev-gabo-portafolio.vercel.app">
+    <img src="public/readme/pill-live.svg" alt="Live Portfolio on Vercel" />
+  </a>
+  &nbsp;
+  <a href="https://dev-gabo-portafolio.vercel.app/ingenieria">
+    <img src="public/readme/pill-lab.svg" alt="Engineering Lab" />
+  </a>
+  &nbsp;
+  <a href="https://dev-gabo-portafolio.vercel.app/experiencia">
+    <img src="public/readme/pill-exp.svg" alt="Experience - 42+ Issues" />
+  </a>
+  &nbsp;
+  <a href="https://dev-gabo-portafolio.vercel.app/servicios">
+    <img src="public/readme/pill-brief.svg" alt="Smart Brief" />
+  </a>
+  &nbsp;
+  <a href="https://dev-gabo-portafolio.vercel.app/cv">
+    <img src="public/readme/pill-cv.svg" alt="Web and PDF CV" />
+  </a>
+</p>
+
+<br />
+
+<p>
+  <a href="https://skillicons.dev">
+    <img src="https://skillicons.dev/icons?i=nextjs,react,ts,tailwind,postgres,graphql,nodejs,git,github,vercel&theme=dark" alt="Tech Stack Icons" />
+  </a>
+</p>
+
+<br />
+
+<img src="public/readme/divider.svg" alt="" width="760" />
+
 </div>
 
----
+<br />
 
-## ✨ Overview
+<div align="center">
+  <h2>
+    <img src="public/readme/icons/layers.svg" width="18" height="18" align="absmiddle" alt="" />
+    &nbsp;Production Architecture
+  </h2>
+  <p>
+    Engineered with <strong>Next.js App Router (Turbopack)</strong>, <strong>TypeScript</strong>, <strong>Tailwind CSS v4</strong>, and <strong>Framer Motion</strong>.<br />
+    Designed to prove senior-level production impact immediately—zero fluff, zero secret leaks, 18/18 static routes.
+  </p>
+  <br />
+  <a href="https://dev-gabo-portafolio.vercel.app/ingenieria">
+    <img src="public/readme/architecture-flow.svg" alt="4-Layer Production Architecture: React 19 -> Next.js BFF -> Hasura 15 SPs -> n8n AI + Dual SSE" width="840" />
+  </a>
+</div>
 
-Personal engineering portfolio built with **Next.js App Router (Turbopack)**, **TypeScript**, **Tailwind CSS v4**, and **Framer Motion**. Designed to communicate senior-level production impact within seconds—combining a Lo-Fi Day/Night visual identity, a GPU-optimized starfield canvas, an interactive 4-layer architecture lab, and a zero-friction multi-channel contact concierge.
+<br />
+
+<div align="center">
+  <img src="public/readme/divider.svg" alt="" width="760" />
+  <br /><br />
+  <h2>
+    <img src="public/readme/icons/globe.svg" width="18" height="18" align="absmiddle" alt="" />
+    &nbsp;Routes &amp; Interactive Modules
+  </h2>
+  <br />
+</div>
 
 <div align="center">
 
-| Route | Purpose | Highlights |
+| Route | Module | Key Capabilities |
 | :--- | :--- | :--- |
-| **`/`** | **0-Scroll Hero & Proof** | Impact-first bio, 4 clickable production KPIs (`42+ Issues`, `15/15 SPs`, `0 F5 SSE`, `+20k DAU`), live status terminal, and Day/Night Lo-Fi portrait. |
-| **`/acerca`** | **Profile & Credentials** | Engineering background at **Obeltech C.A.** & **HarryPotterHead**, IUJO education, and verified technical credentials. |
-| **`/experiencia`** | **Production Case Studies** | Deep dives into **PINAX**, **HarryPotterHead Core**, and **Instalaciones Garcías**, including a **42+ Production Issues Explorer**. |
-| **`/ingenieria`** | **Interactive Engineering Lab** | Live 4-layer pipeline simulator (`Browser → Next.js BFF → Hasura → n8n SSE`), *Before → After* benchmarks, and Quality Gates radar. |
-| **`/servicios`** | **Smart Brief Concierge** | 2-step context selector, 1-click Smart Starters, live validation, and multi-channel dispatch (**Gmail Web**, **`mailto:`**, **Copy Brief**). |
-| **`/cv`** | **Interactive Web / Print CV** | Clean ATS-friendly resume view with bilingual ES/EN toggle and instant PDF print support. |
+| <img src="public/readme/icons/home.svg" width="15" height="15" align="absmiddle" alt="" /> &nbsp;[`/`](https://dev-gabo-portafolio.vercel.app) | **0-Scroll Hero &amp; Proof** | Impact-first bio, 4 clickable production KPIs (`42+ Issues`, `15/15 SPs`, `0 F5 SSE`, `+20k DAU`), terminal status, Day/Night Lo-Fi portrait. |
+| <img src="public/readme/icons/user.svg" width="15" height="15" align="absmiddle" alt="" /> &nbsp;[`/acerca`](https://dev-gabo-portafolio.vercel.app/acerca) | **Profile &amp; Credentials** | Engineering trajectory at **Obeltech C.A.** &amp; **HarryPotterHead**, IUJO Computer Engineering, and verified credentials. |
+| <img src="public/readme/icons/briefcase.svg" width="15" height="15" align="absmiddle" alt="" /> &nbsp;[`/experiencia`](https://dev-gabo-portafolio.vercel.app/experiencia) | **Production Case Studies** | Deep dives into **PINAX**, **HarryPotterHead Core**, and **Instalaciones Garcías**, including a **42+ Production Issues Explorer**. |
+| <img src="public/readme/icons/zap.svg" width="15" height="15" align="absmiddle" alt="" /> &nbsp;[`/ingenieria`](https://dev-gabo-portafolio.vercel.app/ingenieria) | **Interactive Engineering Lab** | Live 4-layer request &amp; SSE simulator (`gabo-arch-trace.log`), *Before → After* benchmarks, and filterable Quality Radar. |
+| <img src="public/readme/icons/mail.svg" width="15" height="15" align="absmiddle" alt="" /> &nbsp;[`/servicios`](https://dev-gabo-portafolio.vercel.app/servicios) | **Smart Brief Concierge** | 2-step context selector, 1-click Smart Starters, live validation, and multi-channel dispatch (**Gmail Web**, **`mailto:`**, **Copy Brief**). |
+| <img src="public/readme/icons/file.svg" width="15" height="15" align="absmiddle" alt="" /> &nbsp;[`/cv`](https://dev-gabo-portafolio.vercel.app/cv) | **Interactive Web / PDF CV** | Clean ATS-friendly resume view with bilingual ES/EN toggle and instant PDF print support. |
 
 </div>
 
----
+<br />
 
-## 🏗️ Architecture & Key Highlights
+<div align="center">
+  <img src="public/readme/divider.svg" alt="" width="760" />
+  <br /><br />
+  <h2>
+    <img src="public/readme/icons/shield.svg" width="18" height="18" align="absmiddle" alt="" />
+    &nbsp;Engineering Highlights
+  </h2>
+  <br />
+</div>
 
-```text
-src/
-├── app/                     # Next.js App Router pages, metadata, OG image, sitemap & icons
-├── data/                    # Bilingual ES/EN translations (translations.ts)
-├── features/                # Feature-Sliced domain modules
-│   ├── about/               # About section & Day/Night workspace visuals
-│   ├── assistant/           # Gabo AI contextual chat engine & floating widget
-│   ├── cv/                  # Printable & web-ready CV document
-│   ├── engineering/         # 4-Layer Simulator, Before/After Comparator & Quality Radar
-│   ├── experience/          # Case studies, 42+ issue explorer & tech stack showcase
-│   ├── home/                # 0-scroll Hero, KPI proof strip & Lo-Fi avatar
-│   └── services/            # Smart Brief Builder & multi-channel contact concierge
-└── shared/                  # Contexts (Theme/Locale), MotionPrimitives, Layout & UI atoms
-```
+<div align="center">
 
-- **🌗 Adaptive Day / Night Lo-Fi System:** Seamless CSS-class theme switching with pre-hydration script (`no-flash`), custom Day/Night Lo-Fi illustrations, and a DPR-capped 60fps Starfield canvas that respects `prefers-reduced-motion`.
-- **🌐 Bilingual ES / EN:** Instant client-side locale switching across navigation, copy, engineering benchmarks, smart brief templates, and Gabo AI responses.
-- **🤖 Contextual AI Assistant:** Built-in `Gabo AI` assistant grounded in real production metrics, resolved issues, and architectural patterns without exposing proprietary client data.
-- **🔒 Zero-Leak Craft:** Strict TypeScript, clean ESLint, static prerendering across all routes (`18/18` routes), and full WCAG-conscious contrast.
+| Pillar | Implementation |
+| :--- | :--- |
+| <img src="public/readme/icons/code.svg" width="15" height="15" align="absmiddle" alt="" /> &nbsp;**Feature-Sliced Architecture** | Clean separation across `src/app`, `src/features/*`, `src/shared/*`, and `src/data/translations.ts` for predictable scaling. |
+| <img src="public/readme/icons/zap.svg" width="15" height="15" align="absmiddle" alt="" /> &nbsp;**60fps GPU Visuals** | DPR-capped Starfield canvas, `LazyMotion` (`transform` / `opacity` only), and full `prefers-reduced-motion` support. |
+| <img src="public/readme/icons/globe.svg" width="15" height="15" align="absmiddle" alt="" /> &nbsp;**Bilingual ES / EN** | Instant client-side localization across UI copy, engineering benchmarks, Smart Brief templates, and `Gabo AI` assistant. |
+| <img src="public/readme/icons/shield.svg" width="15" height="15" align="absmiddle" alt="" /> &nbsp;**Strict Quality Gates** | Zero `tsc --noEmit` errors, clean ESLint, static prerendering across all `18/18` routes, and zero exposed client secrets. |
 
----
+</div>
 
-## 🚀 Local Development & Verification
+<br />
+
+<div align="center">
+  <img src="public/readme/divider.svg" alt="" width="760" />
+  <br /><br />
+  <h2>
+    <img src="public/readme/icons/terminal.svg" width="18" height="18" align="absmiddle" alt="" />
+    &nbsp;Local Development &amp; Verification
+  </h2>
+</div>
 
 ```bash
-# 1. Install dependencies
+# Install dependencies
 npm install
 
-# 2. Start development server (Turbopack)
+# Start Turbopack dev server
 npm run dev
 
-# 3. Run strict quality gates
+# Run strict verification gates
 npx tsc --noEmit
 npm run lint
 npm run build
 ```
 
----
+<br />
 
 <div align="center">
 
-### 🤝 Connect with Gabriel
+<img src="public/readme/divider.svg" alt="" width="760" />
+
+<br /><br />
 
 <p>
   <a href="https://github.com/GaboInsane6489">
-    <img src="https://img.shields.io/badge/GitHub-@GaboInsane6489-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
+    <img src="public/readme/pill-github.svg" alt="GitHub @GaboInsane6489" />
   </a>
+  &nbsp;
   <a href="https://www.linkedin.com/in/gabriel-gonz%C3%A1lez-020964329/">
-    <img src="https://img.shields.io/badge/LinkedIn-Gabriel_Gonz%C3%A1lez-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
+    <img src="public/readme/pill-linkedin.svg" alt="LinkedIn Gabriel González" />
   </a>
+  &nbsp;
   <a href="https://dev-gabo-portafolio.vercel.app/servicios">
-    <img src="https://img.shields.io/badge/Contact-Smart_Brief-D97706?style=for-the-badge&logo=gmail&logoColor=white" alt="Contact" />
+    <img src="public/readme/pill-contact.svg" alt="Contact Smart Brief" />
   </a>
 </p>
 
-<sub>Crafted with precision by <strong>Gabriel González</strong> · Caracas, Venezuela · Remote Worldwide</sub>
+<br />
+
+<sub>Engineered by <strong>Gabriel González</strong> · Caracas, Venezuela · Remote Worldwide</sub>
+
+<br /><br />
 
 </div>
