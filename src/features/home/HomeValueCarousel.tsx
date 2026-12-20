@@ -18,7 +18,6 @@ import { EASE_OUT_EXPO, Reveal } from "@/shared/motion/MotionPrimitives";
 
 interface ValueScene {
   id: string;
-  imageSrc: string;
   icon: typeof ShieldCheck;
   tabLabelEs: string;
   tabLabelEn: string;
@@ -38,7 +37,6 @@ interface ValueScene {
 const VALUE_SCENES: ValueScene[] = [
   {
     id: "zero-trust",
-    imageSrc: "/images/home-scene-security.jpg",
     icon: ShieldCheck,
     tabLabelEs: "Zero-Trust BFF",
     tabLabelEn: "Zero-Trust BFF",
@@ -58,7 +56,6 @@ const VALUE_SCENES: ValueScene[] = [
   },
   {
     id: "realtime",
-    imageSrc: "/images/home-scene-realtime.jpg",
     icon: Activity,
     tabLabelEs: "Tiempo Real (0 F5)",
     tabLabelEn: "Real-Time (0 F5)",
@@ -78,7 +75,6 @@ const VALUE_SCENES: ValueScene[] = [
   },
   {
     id: "ai-workflows",
-    imageSrc: "/images/home-scene-ai.jpg",
     icon: Cpu,
     tabLabelEs: "IA & Automatización",
     tabLabelEn: "AI & Automation",
@@ -98,7 +94,6 @@ const VALUE_SCENES: ValueScene[] = [
   },
   {
     id: "performance",
-    imageSrc: "/images/home-scene-performance.jpg",
     icon: Gauge,
     tabLabelEs: "Escala & Performance",
     tabLabelEn: "Scale & Performance",
@@ -167,7 +162,7 @@ export function HomeValueCarousel() {
           <button
             type="button"
             onClick={handlePrev}
-            aria-label={isEn ? "Previous scene" : "Escena anterior"}
+            aria-label={isEn ? "Previous pillar" : "Pilar anterior"}
             className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-[#E7E2D8] bg-white/90 text-stone-700 transition-colors duration-150 hover:border-amber-600 hover:text-stone-950 dark:border-violet-400/20 dark:bg-[#121528]/90 dark:text-violet-200 dark:hover:border-violet-300 dark:hover:text-white"
           >
             <ChevronLeft size={16} />
@@ -178,7 +173,7 @@ export function HomeValueCarousel() {
           <button
             type="button"
             onClick={handleNext}
-            aria-label={isEn ? "Next scene" : "Siguiente escena"}
+            aria-label={isEn ? "Next pillar" : "Siguiente pilar"}
             className="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-[#E7E2D8] bg-white/90 text-stone-700 transition-colors duration-150 hover:border-amber-600 hover:text-stone-950 dark:border-violet-400/20 dark:bg-[#121528]/90 dark:text-violet-200 dark:hover:border-violet-300 dark:hover:text-white"
           >
             <ChevronRight size={16} />
@@ -186,7 +181,7 @@ export function HomeValueCarousel() {
         </div>
       </Reveal>
 
-      {/* Main Carousel Stage */}
+      {/* Main Stage: Continuous Lo-Fi Studio Video Loop + Rotating Value Pitch */}
       <div
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
@@ -195,41 +190,55 @@ export function HomeValueCarousel() {
         className="overflow-hidden rounded-3xl border border-[#E7E2D8] bg-white/90 shadow-[0_20px_50px_-30px_rgba(28,25,23,0.18)] backdrop-blur-xs dark:border-violet-400/20 dark:bg-[#121528]/90 dark:shadow-[0_20px_55px_-28px_rgba(139,92,246,0.22)]"
       >
         <div className="grid items-stretch lg:grid-cols-12">
-          {/* Illustrated 16:9 Scene */}
+          {/* Continuous 16:9 Lo-Fi Animated Studio Loop */}
           <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#FBF8F3] lg:col-span-7 lg:aspect-auto lg:min-h-[360px] dark:bg-[#0B0D1A]">
+            {prefersReducedMotion ? (
+              <Image
+                src="/images/home-studio-poster.jpg"
+                alt={
+                  isEn
+                    ? "Gabriel González Lo-Fi engineering studio"
+                    : "Estudio Lo-Fi de ingeniería de Gabriel González"
+                }
+                fill
+                sizes="(max-width: 1024px) 100vw, 60vw"
+                className="object-cover"
+              />
+            ) : (
+              <video
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="metadata"
+                poster="/images/home-studio-poster.jpg"
+                aria-label={
+                  isEn
+                    ? "Gabriel González Lo-Fi engineering studio animation"
+                    : "Animación Lo-Fi del estudio de ingeniería de Gabriel González"
+                }
+                className="h-full w-full object-cover"
+              >
+                <source src="/videos/home-studio-loop.mp4" type="video/mp4" />
+              </video>
+            )}
+
+            {/* Subtle bottom gradient for proof pill legibility */}
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-stone-950/60 via-stone-950/15 to-transparent" />
+
             <AnimatePresence mode="wait">
               <m.div
                 key={activeScene.id}
-                initial={
-                  prefersReducedMotion
-                    ? { opacity: 0 }
-                    : { opacity: 0, scale: 1.035 }
-                }
-                animate={
-                  prefersReducedMotion
-                    ? { opacity: 1 }
-                    : { opacity: 1, scale: 1 }
-                }
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.4, ease: EASE_OUT_EXPO }}
-                className="absolute inset-0"
+                initial={{ opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -4 }}
+                transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
+                className="absolute bottom-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-stone-950/75 px-3 py-1 font-mono text-[11px] font-semibold text-white backdrop-blur-md"
               >
-                <Image
-                  src={activeScene.imageSrc}
-                  alt={isEn ? activeScene.titleEn : activeScene.titleEs}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 60vw"
-                  className="object-cover"
-                />
+                <span className="h-1.5 w-1.5 rounded-full bg-amber-400 dark:bg-violet-300" />
+                <span>{isEn ? activeScene.proofEn : activeScene.proofEs}</span>
               </m.div>
             </AnimatePresence>
-
-            {/* Subtle bottom gradient for badge legibility */}
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-stone-950/55 via-stone-950/15 to-transparent" />
-            <div className="absolute bottom-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-stone-950/70 px-3 py-1 font-mono text-[11px] font-semibold text-white backdrop-blur-md">
-              <span className="h-1.5 w-1.5 rounded-full bg-amber-400 dark:bg-violet-300" />
-              <span>{isEn ? activeScene.proofEn : activeScene.proofEs}</span>
-            </div>
           </div>
 
           {/* Value Pitch Panel */}
