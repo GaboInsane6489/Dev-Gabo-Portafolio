@@ -91,42 +91,101 @@ export const EXPERIENCE_PROJECTS: Record<Locale, ProjectItem[]> = {
       badge: "Empleo actual · Privado",
       actionLabel: "Explorar 42 Issues & Logros",
       caseStudy: {
+        role: "Lead Frontend & BFF (Next.js)",
+        team: "Equipo de 4 capas (UI, Backend, BD, IA)",
+        scale: "Entorno bancario · 58/58 rutas",
+        productOverview:
+          "Plataforma empresarial de análisis financiero asistido por IA que procesa estados financieros, concilia balances al centavo y muestra resultados en vivo a equipos de auditoría.",
         challenge:
-          "Coordinar en tiempo real flujos de análisis documental e IA sobre Next.js BFF, Hasura GraphQL, FastAPI y n8n sin race conditions, fugas de estado entre documentos ni exposición de consultas SQL/secretos en el navegador.",
+          "Antes de mi intervención, la interfaz sufría recargas manuales (F5) cuando los agentes IA tardaban en procesar, cruces de estado al abrir varios documentos en paralelo, consultas SQL directas desde rutas críticas y un archivo monolítico de 1,784 líneas difícil de mantener.",
         metrics: [
           { value: "42+", label: "Tickets Resueltos" },
           { value: "15 / 15", label: "Hasura SPs" },
           { value: "0 F5", label: "SSE HTTP/3" },
           { value: "1,784 → 692", label: "Refactor SRP" },
         ],
+        benchmarks: [
+          {
+            id: "monolith",
+            title: "De Monolito a Arquitectura Modular",
+            deltaBadge: "-61% líneas",
+            beforeHeadline: "1,784 líneas acopladas en un solo archivo",
+            beforeDetail:
+              "Estado global, lógica financiera, llamadas fetch y UI convivían juntos, provocando regresiones en cada cambio.",
+            afterHeadline: "692 líneas modulares + hooks puros",
+            afterDetail:
+              "Separación limpia por responsabilidades (SRP), contratos estrictos en TypeScript y cero efectos colaterales.",
+          },
+          {
+            id: "complexity",
+            title: "Conciliación O(N²) → O(1)",
+            deltaBadge: "Aislamiento total",
+            beforeHeadline: "Búsquedas anidadas y fuga de estado entre pestañas",
+            beforeDetail:
+              "Recorridos O(N²) ralentizaban documentos grandes y mezclaban métricas al cambiar de pestaña.",
+            afterHeadline: "Map O(1) + hash determinista FNV-1a",
+            afterDetail:
+              "Indexación lineal instantánea y aislamiento por unidad de subdocumento sin fugas de datos.",
+          },
+          {
+            id: "hasura",
+            title: "SQL Directo → 15/15 Hasura SPs",
+            deltaBadge: "Zero-Trust BFF",
+            beforeHeadline: "Consultas acopladas con riesgo de exposición",
+            beforeDetail:
+              "Consultas directas dificultaban auditar permisos por rol y blindar la capa de datos.",
+            afterHeadline: "15 Stored Procedures + JWT M2M RS256",
+            afterDetail:
+              "Contratos deterministas detrás de Hasura y sesiones HttpOnly sin exponer credenciales en el navegador.",
+          },
+          {
+            id: "sse",
+            title: "Cortes SSE HTTP/3 → Tiempo Real 0 F5",
+            deltaBadge: "Keep-Alive 15s",
+            beforeHeadline: "Timeouts 524 congelaban el progreso de la IA",
+            beforeDetail:
+              "El buffering en proxy cortaba el stream y obligaba a recargar manualmente la página.",
+            afterHeadline: "Túnel SSE dual + cola serializada",
+            afterDetail:
+              "Heartbeats cada 15s, cabeceras anti-buffering y actualización reactiva instantánea sin recargas.",
+          },
+        ],
         resolutions: OBELTECH_ISSUES.es,
         architectureFlow: [
           {
+            label: "Browser UI (React 19)",
+            detail:
+              "Interfaz reactiva con estado aislado por documento, exportación Excel con fórmulas y 0 secretos en cliente.",
+            layerTag: "Frontend UI",
+            ownership: true,
+          },
+          {
             label: "Next.js BFF",
-            detail: "Sesiones HttpOnly, guardia RBAC y proxy seguro sin exponer tokens en el navegador.",
-            layerTag: "Frontend & BFF",
+            detail:
+              "Sesiones HttpOnly, verificación HMAC en tiempo constante, guardia RBAC y motor de streaming SSE.",
+            layerTag: "Zero-Trust BFF",
+            ownership: true,
           },
           {
             label: "Hasura GraphQL",
-            detail: "15 Stored Procedures certificados con autenticación M2M RS256 y permisos por rol.",
+            detail:
+              "15 Stored Procedures certificados con autenticación M2M RS256 y control estricto de permisos.",
             layerTag: "GraphQL Layer",
+            ownership: true,
           },
           {
-            label: "PostgreSQL 18",
-            detail: "Auditoría contable, balances con cuadre al centavo y aislamiento por subdocumento.",
-            layerTag: "Data Core",
-          },
-          {
-            label: "n8n + Gemini AI",
-            detail: "Extracción OCR de estados financieros y emisión de eventos SSE en tiempo real.",
-            layerTag: "AI Automation",
+            label: "PostgreSQL 18 + n8n IA",
+            detail:
+              "Persistencia contable auditable y pipelines asíncronos de OCR con Gemini AI emitiendo eventos SSE.",
+            layerTag: "Data & AI Core",
+            ownership: false,
           },
         ],
         architecture: [
           "Capa BFF Zero-Trust en Next.js con sesiones HttpOnly, verificación HMAC (crypto.timingSafeEqual) y guardia RBAC.",
           "Migración Hasura-First hacia 15/15 Stored Procedures certificados en PostgreSQL 18.",
           "Motor SSE multi-suscriptor con cola serializada para hidratación sin recargas (0 F5).",
-          "Descomposición de God Files (1,784 → 692L) y exportador Excel con fórmulas dinámicas.",
+          "Descomposición de monolito (1,784 → 692L) y exportador Excel con fórmulas dinámicas.",
         ],
         impact: [
           "683 errores de ESLint reducidos a 0 con build estricto de 58/58 rutas.",
@@ -148,13 +207,53 @@ export const EXPERIENCE_PROJECTS: Record<Locale, ProjectItem[]> = {
       badge: "Empleo anterior · +20k DAU",
       actionLabel: "Explorar Logros & Issues",
       caseStudy: {
+        role: "Desarrollador Full Stack",
+        team: "Equipo remoto internacional (Suiza)",
+        scale: "+20,000 usuarios activos diarios",
+        productOverview:
+          "Comunidad internacional de entretenimiento y coleccionables con economía virtual en tiempo real, eventos masivos y sistema de logros para más de 20,000 usuarios diarios.",
         challenge:
-          "Garantizar la integridad de saldos y coleccionables ante más de 20,000 usuarios diarios concurrentes, eliminando duplicidad de canjes y cuellos de botella en consultas repetitivas.",
+          "En horas pico de tráfico concurrente, los canjes simultáneos generaban duplicidad de recompensas, las asignaciones masivas saturaban la base de datos con bucles O(n) y consultar perfiles forzaba recargas completas de página.",
         metrics: [
           { value: "+20k", label: "Usuarios Diarios" },
           { value: "O(n)→O(1)", label: "Bulk Inserts" },
           { value: "0", label: "Race Conditions" },
           { value: "100%", label: "Code Review" },
+        ],
+        benchmarks: [
+          {
+            id: "hph-atomic",
+            title: "Canjes Concurrentes → SQL Atómico",
+            deltaBadge: "0 duplicados",
+            beforeHeadline: "Lectura y escritura separadas bajo picos de tráfico",
+            beforeDetail:
+              "Peticiones paralelas podían canjear el mismo premio dos veces o desajustar saldos virtuales.",
+            afterHeadline: "Transacción SQL atómica en un solo paso",
+            afterDetail:
+              "Bloqueo transaccional y validación condicional blindaron por completo la economía virtual.",
+          },
+          {
+            id: "hph-bulk-bench",
+            title: "Bucles O(n) → Bulk Inserts O(1)",
+            deltaBadge: "Menor carga DB",
+            beforeHeadline: "Decenas de queries secuenciales por evento",
+            beforeDetail:
+              "Entregar recompensas masivas multiplicaba round-trips a la base de datos y elevaba la latencia.",
+            afterHeadline: "Escrituras parametrizadas en bloque O(1)",
+            afterDetail:
+              "Una sola operación parametrizada redujo drásticamente el consumo de CPU y conexiones.",
+          },
+          {
+            id: "hph-ajax-bench",
+            title: "Recargas Completas → Previews AJAX",
+            deltaBadge: "UX fluida",
+            beforeHeadline: "Cada perfil o alerta sacaba al usuario de su vista",
+            beforeDetail:
+              "La navegación pesada interrumpía la participación durante eventos en vivo de la comunidad.",
+            afterHeadline: "Tooltips dinámicos y alertas por eventos",
+            afterDetail:
+              "Cargas ligeras asíncronas mejoraron la retención y redujeron tráfico innecesario al servidor.",
+          },
         ],
         resolutions: [
           {
@@ -197,23 +296,31 @@ export const EXPERIENCE_PROJECTS: Record<Locale, ProjectItem[]> = {
         architectureFlow: [
           {
             label: "AJAX Client UI",
-            detail: "Tooltips dinámicos y vistas previas asíncronas sin recargar la página completa.",
+            detail:
+              "Tooltips dinámicos y vistas previas asíncronas sin recargar la página completa.",
             layerTag: "Frontend UX",
+            ownership: true,
           },
           {
             label: "Core PHP Engine",
-            detail: "Controladores de economía virtual y motor de logros disparado por eventos.",
+            detail:
+              "Controladores de economía virtual y motor de logros disparado por eventos.",
             layerTag: "Business Logic",
+            ownership: true,
           },
           {
             label: "Atomic SQL Layer",
-            detail: "Transacciones atómicas anti race-conditions y Bulk Inserts O(1).",
+            detail:
+              "Transacciones atómicas anti race-conditions y Bulk Inserts O(1).",
             layerTag: "Database",
+            ownership: true,
           },
           {
             label: "Git Flow CI",
-            detail: "Flujo estricto de Pull Requests y Code Reviews con equipo internacional.",
+            detail:
+              "Flujo estricto de Pull Requests y Code Reviews con equipo internacional.",
             layerTag: "Quality",
+            ownership: false,
           },
         ],
         architecture: [
@@ -241,13 +348,42 @@ export const EXPERIENCE_PROJECTS: Record<Locale, ProjectItem[]> = {
       badge: "Cliente · Web",
       actionLabel: "Explorar Arquitectura",
       caseStudy: {
+        role: "Frontend & UI/UX Engineer",
+        team: "Entrega directa con cliente",
+        scale: "Web corporativa mobile-first",
+        productOverview:
+          "Plataforma web corporativa diseñada para presentar servicios técnicos especializados con claridad inmediata y convertir visitas móviles en solicitudes de presupuesto.",
         challenge:
-          "Transformar la presencia digital de la empresa en una plataforma rápida, confiable y pensada para dispositivos móviles que convierta visitas en solicitudes de presupuesto.",
+          "La empresa necesitaba proyectar credibilidad profesional en digital sin plantillas lentas ni menús confusos, priorizando que un cliente desde el teléfono encuentre el servicio y pida presupuesto en menos de 30 segundos.",
         metrics: [
           { value: "100%", label: "Responsive UI" },
           { value: "SEO", label: "Técnico Base" },
           { value: "0", label: "Fricción Móvil" },
           { value: "Modular", label: "Escalable" },
+        ],
+        benchmarks: [
+          {
+            id: "ig-ux-bench",
+            title: "Oferta Dispersa → Embudo Directo",
+            deltaBadge: "Conversión clara",
+            beforeHeadline: "Servicios técnicos difíciles de escanear en móvil",
+            beforeDetail:
+              "Sin jerarquía visual ni llamados a la acción claros, los clientes abandonaban antes de cotizar.",
+            afterHeadline: "Bloques modulares con CTA directo",
+            afterDetail:
+              "Catálogo claro en el primer viewport con ruta inmediata hacia contacto y cotización.",
+          },
+          {
+            id: "ig-speed-bench",
+            title: "Plantilla Pesada → Next.js Estático",
+            deltaBadge: "Carga instantánea",
+            beforeHeadline: "Scripts innecesarios penalizando redes móviles",
+            beforeDetail:
+              "Tiempos altos de carga reducían la confianza y el posicionamiento en búsquedas locales.",
+            afterHeadline: "Next.js + Tailwind + SEO semántico",
+            afterDetail:
+              "Renderizado estático ligero, metadatos limpios y arquitectura lista para nuevas líneas de servicio.",
+          },
         ],
         resolutions: [
           {
@@ -280,16 +416,19 @@ export const EXPERIENCE_PROJECTS: Record<Locale, ProjectItem[]> = {
             label: "Next.js App",
             detail: "Páginas rápidas con metadatos SEO y estructura semántica.",
             layerTag: "Framework",
+            ownership: true,
           },
           {
             label: "Tailwind Design",
             detail: "Sistema visual limpio, responsive y orientado a legibilidad.",
             layerTag: "UI System",
+            ownership: true,
           },
           {
             label: "Lead Capture",
             detail: "Flujo directo de contacto y cotización optimizado para móvil.",
             layerTag: "Conversion",
+            ownership: true,
           },
         ],
         architecture: [
@@ -318,42 +457,101 @@ export const EXPERIENCE_PROJECTS: Record<Locale, ProjectItem[]> = {
       badge: "Current job · Private",
       actionLabel: "Explore 42 Issues & Impact",
       caseStudy: {
+        role: "Lead Frontend & BFF (Next.js)",
+        team: "4-tier team (UI, Backend, DB, AI)",
+        scale: "Banking production · 58/58 routes",
+        productOverview:
+          "Enterprise AI-assisted financial analysis platform that extracts financial statements, reconciles balances to the cent, and streams live progress to audit teams.",
         challenge:
-          "Coordinate real-time AI and document pipelines across Next.js BFF, Hasura GraphQL, FastAPI, and n8n without UI race conditions, cross-document state bleed, or client-side secret/SQL exposure.",
+          "Before my ownership, the interface required manual page reloads (F5) during long AI runs, suffered cross-tab state bleed on parallel documents, relied on direct SQL in critical paths, and carried a fragile 1,784-line monolithic file.",
         metrics: [
           { value: "42+", label: "Issues Resolved" },
           { value: "15 / 15", label: "Hasura SPs" },
           { value: "0 F5", label: "HTTP/3 SSE" },
           { value: "1,784 → 692", label: "SRP Refactor" },
         ],
+        benchmarks: [
+          {
+            id: "monolith",
+            title: "Monolith → Modular Architecture",
+            deltaBadge: "-61% LOC",
+            beforeHeadline: "1,784 lines coupled in a single file",
+            beforeDetail:
+              "Global state, financial logic, fetch calls, and complex UI lived together, causing regressions on every edit.",
+            afterHeadline: "692 modular lines + pure hooks",
+            afterDetail:
+              "Clean Single-Responsibility decomposition, strict TypeScript contracts, and zero side-effect bleed.",
+          },
+          {
+            id: "complexity",
+            title: "O(N²) Reconciliation → O(1)",
+            deltaBadge: "Full isolation",
+            beforeHeadline: "Nested scans & cross-tab state bleed",
+            beforeDetail:
+              "O(N²) lookups slowed down large documents and leaked metrics when switching tabs.",
+            afterHeadline: "O(1) Map + deterministic FNV-1a hash",
+            afterDetail:
+              "Linear indexing and strict per-subdocument isolation with zero state collisions.",
+          },
+          {
+            id: "hasura",
+            title: "Direct SQL → 15/15 Hasura SPs",
+            deltaBadge: "Zero-Trust BFF",
+            beforeHeadline: "Coupled queries with schema exposure risk",
+            beforeDetail:
+              "Ad-hoc queries complicated role permission audits and hardened data boundaries.",
+            afterHeadline: "15 Stored Procedures + M2M RS256 JWT",
+            afterDetail:
+              "Deterministic contracts behind Hasura and HttpOnly BFF sessions with zero browser secrets.",
+          },
+          {
+            id: "sse",
+            title: "HTTP/3 SSE Drops → 0-F5 Real-Time",
+            deltaBadge: "15s Keep-Alive",
+            beforeHeadline: "524 proxy timeouts froze AI progress",
+            beforeDetail:
+              "Proxy buffering dropped live streams and forced manual browser refreshes.",
+            afterHeadline: "Dual SSE tunnel + serialized queue",
+            afterDetail:
+              "15s heartbeats, anti-buffering headers, and deterministic live updates with zero reloads.",
+          },
+        ],
         resolutions: OBELTECH_ISSUES.en,
         architectureFlow: [
           {
+            label: "Browser UI (React 19)",
+            detail:
+              "Reactive UI with isolated per-document state, formula-driven Excel exports, and zero client secrets.",
+            layerTag: "Frontend UI",
+            ownership: true,
+          },
+          {
             label: "Next.js BFF",
-            detail: "HttpOnly sessions, RBAC guards, and secure proxy without exposing tokens to the browser.",
-            layerTag: "Frontend & BFF",
+            detail:
+              "HttpOnly sessions, constant-time HMAC verification, RBAC guards, and SSE streaming engine.",
+            layerTag: "Zero-Trust BFF",
+            ownership: true,
           },
           {
             label: "Hasura GraphQL",
-            detail: "15 certified Stored Procedures with M2M RS256 auth and role-based permissions.",
+            detail:
+              "15 certified Stored Procedures with M2M RS256 auth and role-based permissions.",
             layerTag: "GraphQL Layer",
+            ownership: true,
           },
           {
-            label: "PostgreSQL 18",
-            detail: "Financial audit trails, cent-accurate balance reconciliation, and subdocument isolation.",
-            layerTag: "Data Core",
-          },
-          {
-            label: "n8n + Gemini AI",
-            detail: "OCR statement extraction and real-time SSE event streaming.",
-            layerTag: "AI Automation",
+            label: "PostgreSQL 18 + n8n AI",
+            detail:
+              "Auditable financial storage and async Gemini AI OCR pipelines emitting live SSE events.",
+            layerTag: "Data & AI Core",
+            ownership: false,
           },
         ],
         architecture: [
           "Zero-Trust Next.js BFF with HttpOnly sessions, HMAC verification (crypto.timingSafeEqual), and RBAC.",
           "Hasura-First migration to 15/15 certified PostgreSQL 18 Stored Procedures.",
           "Multi-subscriber SSE engine with serialized hydration queue (zero reloads).",
-          "Decomposed God Files (1,784 → 692L) and formula-driven Excel exports.",
+          "Decomposed monolith (1,784 → 692L) and formula-driven Excel exports.",
         ],
         impact: [
           "683 ESLint errors reduced to 0 with strict 58/58 route production builds.",
@@ -375,13 +573,53 @@ export const EXPERIENCE_PROJECTS: Record<Locale, ProjectItem[]> = {
       badge: "Past job · 20k+ DAU",
       actionLabel: "Explore Impact & Issues",
       caseStudy: {
+        role: "Full Stack Developer",
+        team: "International remote team (Switzerland)",
+        scale: "20,000+ daily active users",
+        productOverview:
+          "International entertainment and collectibles community featuring a real-time virtual economy, live events, and achievement systems serving 20,000+ daily users.",
         challenge:
-          "Protect virtual economy balance and collectible integrity under 20,000+ daily active users while eliminating duplicate redemptions and slow sequential queries.",
+          "During peak concurrent traffic, simultaneous redemptions caused duplicate rewards, batch assignments overloaded the database with O(n) query loops, and checking profiles forced full-page reloads.",
         metrics: [
           { value: "20k+", label: "Daily Users" },
           { value: "O(n)→O(1)", label: "Bulk Inserts" },
           { value: "0", label: "Race Conditions" },
           { value: "100%", label: "Code Review" },
+        ],
+        benchmarks: [
+          {
+            id: "hph-atomic",
+            title: "Concurrent Redemptions → Atomic SQL",
+            deltaBadge: "0 duplicates",
+            beforeHeadline: "Split read-then-write checks under peak load",
+            beforeDetail:
+              "Parallel requests could redeem the same reward twice or drift virtual balances.",
+            afterHeadline: "Single-step atomic SQL transaction",
+            afterDetail:
+              "Transactional row locking and conditional updates completely protected the virtual economy.",
+          },
+          {
+            id: "hph-bulk-bench",
+            title: "O(n) Loops → O(1) Bulk Inserts",
+            deltaBadge: "Lower DB load",
+            beforeHeadline: "Dozens of sequential queries per event",
+            beforeDetail:
+              "Batch reward assignments multiplied DB round-trips and increased response latency.",
+            afterHeadline: "Parameterized O(1) bulk writes",
+            afterDetail:
+              "Single batched database writes dramatically reduced CPU load and active connections.",
+          },
+          {
+            id: "hph-ajax-bench",
+            title: "Full Reloads → Async AJAX Previews",
+            deltaBadge: "Snappy UX",
+            beforeHeadline: "Inspecting profiles pulled users out of context",
+            beforeDetail:
+              "Heavy page reloads interrupted community participation during live events.",
+            afterHeadline: "Dynamic tooltips & event-driven alerts",
+            afterDetail:
+              "Lightweight async endpoints boosted responsiveness and cut unnecessary server traffic.",
+          },
         ],
         resolutions: [
           {
@@ -424,23 +662,31 @@ export const EXPERIENCE_PROJECTS: Record<Locale, ProjectItem[]> = {
         architectureFlow: [
           {
             label: "AJAX Client UI",
-            detail: "Dynamic tooltips and async profile previews without full reloads.",
+            detail:
+              "Dynamic tooltips and async profile previews without full reloads.",
             layerTag: "Frontend UX",
+            ownership: true,
           },
           {
             label: "Core PHP Engine",
-            detail: "Virtual economy controllers and event-triggered achievement rules.",
+            detail:
+              "Virtual economy controllers and event-triggered achievement rules.",
             layerTag: "Business Logic",
+            ownership: true,
           },
           {
             label: "Atomic SQL Layer",
-            detail: "Race-condition-free transactions and O(1) Bulk Inserts.",
+            detail:
+              "Race-condition-free transactions and O(1) Bulk Inserts.",
             layerTag: "Database",
+            ownership: true,
           },
           {
             label: "Git Flow CI",
-            detail: "Strict Pull Requests and international peer Code Reviews.",
+            detail:
+              "Strict Pull Requests and international peer Code Reviews.",
             layerTag: "Quality",
+            ownership: false,
           },
         ],
         architecture: [
@@ -468,13 +714,42 @@ export const EXPERIENCE_PROJECTS: Record<Locale, ProjectItem[]> = {
       badge: "Client · Web",
       actionLabel: "Explore Architecture",
       caseStudy: {
+        role: "Frontend & UI/UX Engineer",
+        team: "Direct client delivery",
+        scale: "Mobile-first corporate web",
+        productOverview:
+          "Corporate web platform engineered to showcase specialized technical services with immediate clarity and convert mobile visitors into direct quote requests.",
         challenge:
-          "Turn the company's digital presence into a fast, credible, mobile-first platform that converts visitors into quote requests.",
+          "The company needed a credible digital presence without bloated templates or confusing menus, ensuring mobile customers could locate the right service and request a quote in under 30 seconds.",
         metrics: [
           { value: "100%", label: "Responsive UI" },
           { value: "SEO", label: "Technical Base" },
           { value: "0", label: "Mobile Friction" },
           { value: "Modular", label: "Scalable" },
+        ],
+        benchmarks: [
+          {
+            id: "ig-ux-bench",
+            title: "Scattered Info → Direct Funnel",
+            deltaBadge: "Clear conversion",
+            beforeHeadline: "Technical services hard to scan on mobile",
+            beforeDetail:
+              "Without clear hierarchy or visible CTAs, prospective clients dropped off before requesting a quote.",
+            afterHeadline: "Modular service blocks + direct CTA",
+            afterDetail:
+              "Clear above-the-fold catalog with an immediate path to mobile and desktop contact.",
+          },
+          {
+            id: "ig-speed-bench",
+            title: "Heavy Template → Static Next.js",
+            deltaBadge: "Instant load",
+            beforeHeadline: "Unnecessary scripts hurting mobile networks",
+            beforeDetail:
+              "Slow first paint reduced credibility and hurt local search discoverability.",
+            afterHeadline: "Next.js + Tailwind + semantic SEO",
+            afterDetail:
+              "Lightweight static rendering, clean metadata, and modular architecture ready to grow.",
+          },
         ],
         resolutions: [
           {
@@ -505,18 +780,22 @@ export const EXPERIENCE_PROJECTS: Record<Locale, ProjectItem[]> = {
         architectureFlow: [
           {
             label: "Next.js App",
-            detail: "Fast static pages with semantic HTML and technical SEO metadata.",
+            detail:
+              "Fast static pages with semantic HTML and technical SEO metadata.",
             layerTag: "Framework",
+            ownership: true,
           },
           {
             label: "Tailwind Design",
             detail: "Clean responsive UI system focused on readability.",
             layerTag: "UI System",
+            ownership: true,
           },
           {
             label: "Lead Capture",
             detail: "Direct mobile-friendly contact and quote flow.",
             layerTag: "Conversion",
+            ownership: true,
           },
         ],
         architecture: [

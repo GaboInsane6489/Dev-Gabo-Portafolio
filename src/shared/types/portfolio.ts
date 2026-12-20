@@ -61,11 +61,22 @@ export interface ArchitectureNode {
   label: string;
   detail: string;
   layerTag?: string;
+  ownership?: boolean;
 }
 
 export interface ExperienceMetric {
   value: string;
   label: string;
+}
+
+export interface BenchmarkItem {
+  id: string;
+  title: string;
+  deltaBadge: string;
+  beforeHeadline: string;
+  beforeDetail: string;
+  afterHeadline: string;
+  afterDetail: string;
 }
 
 export type IssueCategory =
@@ -87,8 +98,13 @@ export interface IssueResolution {
 }
 
 export interface ProjectCaseStudy {
+  role: string;
+  team: string;
+  scale: string;
+  productOverview: string;
   challenge: string;
   metrics: ExperienceMetric[];
+  benchmarks: BenchmarkItem[];
   resolutions: IssueResolution[];
   architectureFlow: ArchitectureNode[];
   architecture: string[];
