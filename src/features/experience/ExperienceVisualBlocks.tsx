@@ -11,6 +11,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { useLocale } from "@/shared/contexts/LocaleContext";
+import { useTheme } from "@/shared/contexts/ThemeContext";
 import {
   Reveal,
   SpotlightCard,
@@ -21,6 +22,7 @@ import {
 interface PlaybookItem {
   id: string;
   imageSrc: string;
+  imageNightSrc: string;
   icon: typeof GitPullRequest;
   tagEs: string;
   tagEn: string;
@@ -34,6 +36,7 @@ const PLAYBOOK_ITEMS: PlaybookItem[] = [
   {
     id: "architecture",
     imageSrc: "/images/exp-playbook-architecture.jpg",
+    imageNightSrc: "/images/exp-playbook-architecture-night.jpg",
     icon: GitPullRequest,
     tagEs: "PR Reviews & Modularidad",
     tagEn: "PR Reviews & Modularity",
@@ -47,6 +50,7 @@ const PLAYBOOK_ITEMS: PlaybookItem[] = [
   {
     id: "debugging",
     imageSrc: "/images/exp-playbook-debugging.jpg",
+    imageNightSrc: "/images/exp-playbook-debugging-night.jpg",
     icon: Bug,
     tagEs: "Causa Raíz en Producción",
     tagEn: "Production Root-Cause",
@@ -60,6 +64,7 @@ const PLAYBOOK_ITEMS: PlaybookItem[] = [
   {
     id: "collaboration",
     imageSrc: "/images/exp-playbook-collaboration.jpg",
+    imageNightSrc: "/images/exp-playbook-collaboration-night.jpg",
     icon: Layers,
     tagEs: "Trabajo Remoto en 4 Capas",
     tagEn: "4-Layer Remote Sync",
@@ -207,7 +212,9 @@ export function ExperienceShowcaseBanner() {
 
 export function ExperiencePlaybookSection() {
   const { locale } = useLocale();
+  const { theme } = useTheme();
   const isEn = locale === "en";
+  const isNight = theme === "dark";
 
   return (
     <div className="mt-10 space-y-5">
@@ -243,6 +250,17 @@ export function ExperiencePlaybookSection() {
                     loading="lazy"
                     sizes="(max-width: 768px) 100vw, 33vw"
                     className="object-cover transition-transform duration-300 ease-out group-hover:scale-[1.03]"
+                  />
+                  <Image
+                    src={item.imageNightSrc}
+                    alt=""
+                    aria-hidden="true"
+                    fill
+                    loading="lazy"
+                    sizes="(max-width: 768px) 100vw, 33vw"
+                    className={`object-cover transition-[opacity,transform] duration-500 ease-out group-hover:scale-[1.03] ${
+                      isNight ? "opacity-100" : "opacity-0"
+                    }`}
                   />
                 </div>
 
