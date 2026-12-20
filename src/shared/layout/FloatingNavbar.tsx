@@ -7,7 +7,6 @@ import { m } from "framer-motion";
 import {
   Briefcase,
   Code2,
-  Cpu,
   Home,
   Moon,
   Sun,
@@ -23,7 +22,6 @@ const NAV_ICONS: Record<SectionId, typeof Home> = {
   inicio: Home,
   acerca: User,
   experiencia: Briefcase,
-  ingenieria: Cpu,
   servicios: Code2,
 };
 

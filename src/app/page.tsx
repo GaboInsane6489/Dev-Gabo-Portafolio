@@ -1,9 +1,13 @@
 import { HeroSection } from "@/features/home/HeroSection";
+import { HomeProofSection } from "@/features/home/HomeProofSection";
+import { HomeValueCarousel } from "@/features/home/HomeValueCarousel";
 
 export default function HomePage() {
   return (
-    <main className="flex min-h-[calc(100vh-4.5rem)] items-center">
+    <main className="flex flex-col">
       <HeroSection />
+      <HomeValueCarousel />
+      <HomeProofSection />
     </main>
   );
 }

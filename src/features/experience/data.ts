@@ -83,7 +83,7 @@ export const EXPERIENCE_PROJECTS: Record<Locale, ProjectItem[]> = {
       title: "PINAX Financial AI Platform",
       subtitle: "Equipo Obeltech C.A. · Empleo Actual",
       summary:
-        "Plataforma financiera empresarial donde lidero la capa Frontend/BFF en Next.js dentro de un equipo de 4 capas, cerrando +45 incidencias críticas en seguridad Zero-Trust, Hasura-First (15/15 SPs) y streaming SSE resiliente.",
+        "Plataforma financiera empresarial donde lidero la capa Frontend/BFF en Next.js dentro de un equipo de 4 capas, cerrando 42+ incidencias críticas en seguridad Zero-Trust, Hasura-First (15/15 SPs) y streaming SSE resiliente.",
       imageSrc: "/images/exp-pinax-day.jpg",
       imageNightSrc: "/images/exp-pinax-night.jpg",
       imageAlt: "Ilustración Lo-Fi de arquitectura modular y pipeline de datos",
@@ -107,7 +107,7 @@ export const EXPERIENCE_PROJECTS: Record<Locale, ProjectItem[]> = {
             layerTag: "Frontend & BFF",
           },
           {
-            label: "Hasura :8085",
+            label: "Hasura GraphQL",
             detail: "15 Stored Procedures certificados con autenticación M2M RS256 y permisos por rol.",
             layerTag: "GraphQL Layer",
           },
@@ -310,7 +310,7 @@ export const EXPERIENCE_PROJECTS: Record<Locale, ProjectItem[]> = {
       title: "PINAX Financial AI Platform",
       subtitle: "Obeltech C.A. Team · Current Employment",
       summary:
-        "Enterprise financial platform where I own the Next.js Frontend/BFF layer inside a 4-tier engineering team—closing 45+ production issues across Zero-Trust security, Hasura-First (15/15 SPs), and resilient SSE streaming.",
+        "Enterprise financial platform where I own the Next.js Frontend/BFF layer inside a 4-tier engineering team—closing 42+ production issues across Zero-Trust security, Hasura-First (15/15 SPs), and resilient SSE streaming.",
       imageSrc: "/images/exp-pinax-day.jpg",
       imageNightSrc: "/images/exp-pinax-night.jpg",
       imageAlt: "Lo-Fi illustration of modular BFF architecture and data pipelines",
@@ -334,7 +334,7 @@ export const EXPERIENCE_PROJECTS: Record<Locale, ProjectItem[]> = {
             layerTag: "Frontend & BFF",
           },
           {
-            label: "Hasura :8085",
+            label: "Hasura GraphQL",
             detail: "15 certified Stored Procedures with M2M RS256 auth and role-based permissions.",
             layerTag: "GraphQL Layer",
           },

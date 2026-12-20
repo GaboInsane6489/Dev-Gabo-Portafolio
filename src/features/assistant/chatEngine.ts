@@ -100,6 +100,7 @@ export function generateAssistantReply(
     q.includes("pinax") ||
     q.includes("actual") ||
     q.includes("current") ||
+    q.includes("42") ||
     q.includes("45") ||
     q.includes("issue") ||
     q.includes("equipo") ||
@@ -109,16 +110,16 @@ export function generateAssistantReply(
     return {
       topic: "obeltech",
       text: isEn
-        ? "At Obeltech C.A. (current role), I own the Next.js Frontend/BFF layer inside a 4-tier engineering team, resolving 45+ production issues: Zero-Trust HttpOnly/HMAC/RBAC hardening, 15/15 Hasura Stored Procedures migration, HTTP/3-resilient dual SSE streaming (0 F5), deterministic FNV-1a/O(N²)→Map isolation, 1,784→692L refactoring, and Nginx Gateway deployment."
-        : "En Obeltech C.A. (empleo actual) lidero la capa Frontend/BFF en Next.js dentro de un equipo de 4 capas (Backend, BD, IA/n8n y UI), resolviendo +45 incidencias en producción: seguridad Zero-Trust (HttpOnly/HMAC/RBAC), migración de 15/15 Stored Procedures en Hasura, streaming SSE resiliente a HTTP/3 (0 F5), caché FNV-1a / O(N²)→Map, refactor de 1,784→692L y montaje de Nginx Gateway.",
+        ? "At Obeltech C.A. (current role), I own the Next.js Frontend/BFF layer inside a 4-tier engineering team, resolving 42+ production issues: Zero-Trust HttpOnly/HMAC/RBAC hardening, 15/15 Hasura Stored Procedures migration, HTTP/3-resilient dual SSE streaming (0 F5), deterministic FNV-1a/O(N²)→Map isolation, 1,784→692L refactoring, and Nginx Gateway deployment."
+        : "En Obeltech C.A. (empleo actual) lidero la capa Frontend/BFF en Next.js dentro de un equipo de 4 capas (Backend, BD, IA/n8n y UI), resolviendo 42+ incidencias en producción: seguridad Zero-Trust (HttpOnly/HMAC/RBAC), migración de 15/15 Stored Procedures en Hasura, streaming SSE resiliente a HTTP/3 (0 F5), caché FNV-1a / O(N²)→Map, refactor de 1,784→692L y montaje de Nginx Gateway.",
       links: [
         {
           label: isEn ? "Explore Obeltech Case & Issues" : "Ver Logros & Issues (Obeltech)",
           href: "/experiencia/pinax-platform",
         },
         {
-          label: isEn ? "Engineering Blueprints" : "Estándares de Ingeniería",
-          href: "/ingenieria",
+          label: isEn ? "Experience" : "Experiencia",
+          href: "/experiencia",
         },
       ],
       suggestions: isEn
@@ -197,8 +198,8 @@ export function generateAssistantReply(
         : "Mi stack principal es Next.js 16 (App Router + BFF), React 19, TypeScript, Tailwind CSS, Hasura GraphQL, PostgreSQL, Python/FastAPI, workflows IA con n8n y Docker/Nginx. Priorizo sesiones HttpOnly Zero-Trust, tipado estricto y UI a 60fps.",
       links: [
         {
-          label: isEn ? "See Engineering Blueprints" : "Ver Estándares de Ingeniería",
-          href: "/ingenieria",
+          label: isEn ? "PINAX Case Study" : "Caso PINAX",
+          href: "/experiencia/pinax-platform",
         },
         {
           label: "Tech Stack",
@@ -303,7 +304,7 @@ export function generateAssistantReply(
       : "Puedo contarte sobre la experiencia de Gabriel en producción (Obeltech PINAX y HarryPotterHead), sus estándares técnicos (BFF, Hasura, n8n/SSE), certificados o cómo contactarlo. ¿Qué te gustaría revisar?",
     links: [
       { label: isEn ? "Experience" : "Experiencia", href: "/experiencia" },
-      { label: isEn ? "Engineering" : "Ingeniería", href: "/ingenieria" },
+      { label: isEn ? "PINAX Case Study" : "Caso PINAX", href: "/experiencia/pinax-platform" },
       { label: "CV", href: "/cv" },
     ],
     suggestions: isEn

@@ -20,10 +20,6 @@
     <img src="public/readme/pill-live.svg" alt="Live Portfolio on Vercel" />
   </a>
   &nbsp;
-  <a href="https://dev-gabo-portafolio.vercel.app/ingenieria">
-    <img src="public/readme/pill-lab.svg" alt="Engineering Lab" />
-  </a>
-  &nbsp;
   <a href="https://dev-gabo-portafolio.vercel.app/experiencia">
     <img src="public/readme/pill-exp.svg" alt="Experience - 42+ Issues" />
   </a>
@@ -63,7 +59,7 @@
     Designed to prove senior-level production impact immediately—zero fluff, zero secret leaks, 18/18 static routes.
   </p>
   <br />
-  <a href="https://dev-gabo-portafolio.vercel.app/ingenieria">
+  <a href="https://dev-gabo-portafolio.vercel.app/experiencia/pinax-platform">
     <img src="public/readme/architecture-flow.svg" alt="4-Layer Production Architecture: React 19 -> Next.js BFF -> Hasura 15 SPs -> n8n AI + Dual SSE" width="840" />
   </a>
 </div>
@@ -87,7 +83,6 @@
 | <img src="public/readme/icons/home.svg" width="15" height="15" align="absmiddle" alt="" /> &nbsp;[`/`](https://dev-gabo-portafolio.vercel.app) | **0-Scroll Hero &amp; Proof** | Impact-first bio, 4 clickable production KPIs (`42+ Issues`, `15/15 SPs`, `0 F5 SSE`, `+20k DAU`), terminal status, Day/Night Lo-Fi portrait. |
 | <img src="public/readme/icons/user.svg" width="15" height="15" align="absmiddle" alt="" /> &nbsp;[`/acerca`](https://dev-gabo-portafolio.vercel.app/acerca) | **Profile &amp; Credentials** | Engineering trajectory at **Obeltech C.A.** &amp; **HarryPotterHead**, IUJO Computer Engineering, and verified credentials. |
 | <img src="public/readme/icons/briefcase.svg" width="15" height="15" align="absmiddle" alt="" /> &nbsp;[`/experiencia`](https://dev-gabo-portafolio.vercel.app/experiencia) | **Production Case Studies** | Deep dives into **PINAX**, **HarryPotterHead Core**, and **Instalaciones Garcías**, including a **42+ Production Issues Explorer**. |
-| <img src="public/readme/icons/zap.svg" width="15" height="15" align="absmiddle" alt="" /> &nbsp;[`/ingenieria`](https://dev-gabo-portafolio.vercel.app/ingenieria) | **Interactive Engineering Lab** | Live 4-layer request &amp; SSE simulator (`gabo-arch-trace.log`), *Before → After* benchmarks, and filterable Quality Radar. |
 | <img src="public/readme/icons/mail.svg" width="15" height="15" align="absmiddle" alt="" /> &nbsp;[`/servicios`](https://dev-gabo-portafolio.vercel.app/servicios) | **Smart Brief Concierge** | 2-step context selector, 1-click Smart Starters, live validation, and multi-channel dispatch (**Gmail Web**, **`mailto:`**, **Copy Brief**). |
 | <img src="public/readme/icons/file.svg" width="15" height="15" align="absmiddle" alt="" /> &nbsp;[`/cv`](https://dev-gabo-portafolio.vercel.app/cv) | **Interactive Web / PDF CV** | Clean ATS-friendly resume view with bilingual ES/EN toggle and instant PDF print support. |
 

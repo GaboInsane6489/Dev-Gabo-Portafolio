@@ -7,6 +7,7 @@ import { AnimatePresence, m } from "framer-motion";
 import {
   AlertTriangle,
   ArrowLeft,
+  ArrowLeftRight,
   ArrowRight,
   CheckCircle2,
   ChevronLeft,
@@ -20,12 +21,118 @@ import {
 import { useLocale } from "@/shared/contexts/LocaleContext";
 import { useTheme } from "@/shared/contexts/ThemeContext";
 import { EASE_OUT_EXPO } from "@/shared/motion/MotionPrimitives";
-import type { IssueCategory } from "@/shared/types/portfolio";
+import type { IssueCategory, Locale } from "@/shared/types/portfolio";
 import { TechBadge } from "@/shared/ui/TechBadge";
 import { EXPERIENCE_PROJECTS } from "./data";
 
 type DetailTab = "impact" | "issues" | "architecture";
 type CategoryFilter = "all" | IssueCategory;
+type BenchmarkView = "before" | "after";
+
+interface BenchmarkCardItem {
+  id: string;
+  title: string;
+  deltaBadge: string;
+  beforeHeadline: string;
+  beforeDetail: string;
+  afterHeadline: string;
+  afterDetail: string;
+}
+
+const PINAX_BENCHMARKS: Record<Locale, BenchmarkCardItem[]> = {
+  es: [
+    {
+      id: "monolith",
+      title: "Monolith 1,784 → 692L",
+      deltaBadge: "-61% LOC · SRP",
+      beforeHeadline: "God File de 1,784 líneas acoplado",
+      beforeDetail:
+        "Hidratación, estado de pestañas, eventos imperativos y renderizado mezclados en un solo archivo imposible de iterar sin regresiones.",
+      afterHeadline: "Arquitectura modular de 692 líneas",
+      afterDetail:
+        "Hooks de hidratación dedicados, Context API de dominio y adaptadores por sector con responsabilidad única y cero prop drilling.",
+    },
+    {
+      id: "complexity",
+      title: "O(N²) → Map + FNV-1a",
+      deltaBadge: "O(N) · 0 colisiones",
+      beforeHeadline: "Búsquedas cuadráticas y caché frágil",
+      beforeDetail:
+        "Iteraciones anidadas por fila en matrices financieras y claves de caché sin hash de valores que provocaban colisiones entre reportes.",
+      afterHeadline: "Indexación Map O(N) + Hash FNV-1a",
+      afterDetail:
+        "Lookups instantáneos en tiempo lineal, caché determinista por contenido FNV-1a y preservación exacta de ceros numéricos.",
+    },
+    {
+      id: "hasura",
+      title: "Raw SQL → 15/15 Hasura SPs",
+      deltaBadge: "15/15 Certificados",
+      beforeHeadline: "55 consultas SQL directas dispersas",
+      beforeDetail:
+        "Acceso a PostgreSQL duplicado en múltiples Route Handlers con fallbacks legacy, riesgo de inconsistencias y alto costo de mantenimiento.",
+      afterHeadline: "Capa Hasura-First con 15 Stored Procedures",
+      afterDetail:
+        "15/15 SPs certificados E2E con autenticación M2M RS256, vistas JSONB para +140 columnas y 0 llamadas residuales a fallback.",
+    },
+    {
+      id: "sse",
+      title: "SSE 524/QUIC → Dual Tunnel",
+      deltaBadge: "0 F5 · HTTP/3",
+      beforeHeadline: "Cortes 524/QUIC y race conditions",
+      beforeDetail:
+        "Streams caídos tras proxy HTTP/3 en procesos largos de IA (>5 min), pérdidas en HMR y eventos <1s pisando pestañas abiertas.",
+      afterHeadline: "Túnel Dual + Keep-Alive 15s + Cola Serializada",
+      afterDetail:
+        "Registro multi-suscriptor en memoria (jobId + UUID), latidos cada 15s sin buffering y sincronización reactiva global sin F5.",
+    },
+  ],
+  en: [
+    {
+      id: "monolith",
+      title: "Monolith 1,784 → 692L",
+      deltaBadge: "-61% LOC · SRP",
+      beforeHeadline: "Coupled 1,784-line God File",
+      beforeDetail:
+        "Hydration, tab state, imperative global events, and rendering tangled in a single component prone to regressions.",
+      afterHeadline: "Modular 692-line SRP Architecture",
+      afterDetail:
+        "Dedicated hydration hooks, domain Context API, and sector adapters with strict single responsibility and zero prop drilling.",
+    },
+    {
+      id: "complexity",
+      title: "O(N²) → Map + FNV-1a",
+      deltaBadge: "O(N) · 0 Collisions",
+      beforeHeadline: "Quadratic lookups & fragile cache keys",
+      beforeDetail:
+        "Nested per-row loops across financial matrices and value-blind cache keys causing stale collisions between reports.",
+      afterHeadline: "O(N) Map Indexing + FNV-1a Hashing",
+      afterDetail:
+        "Instant linear-time lookups, deterministic FNV-1a content caching, and exact numeric zero preservation.",
+    },
+    {
+      id: "hasura",
+      title: "Raw SQL → 15/15 Hasura SPs",
+      deltaBadge: "15/15 Certified",
+      beforeHeadline: "55 scattered raw SQL queries",
+      beforeDetail:
+        "Direct PostgreSQL queries duplicated across Route Handlers with legacy fallbacks, schema drift, and heavy maintenance overhead.",
+      afterHeadline: "Hasura-First Layer with 15 Stored Procedures",
+      afterDetail:
+        "15/15 E2E-certified SPs with M2M RS256 auth, JSONB views for 140+ column matrices, and zero residual fallback calls.",
+    },
+    {
+      id: "sse",
+      title: "SSE 524/QUIC → Dual Tunnel",
+      deltaBadge: "0 F5 · HTTP/3",
+      beforeHeadline: "524/QUIC drops & sub-second races",
+      beforeDetail:
+        "Idle SSE streams dropped behind HTTP/3 on 5+ min AI jobs, HMR listener loss, and <1s events overwriting active tabs.",
+      afterHeadline: "Dual Tunnel + 15s Keep-Alive + Serialized Queue",
+      afterDetail:
+        "In-memory multi-subscriber registry (jobId + UUID), 15s unbuffered heartbeats, and global reactive sync with zero reloads.",
+    },
+  ],
+};
 
 interface ExperienceDetailClientProps {
   slug: string;
@@ -51,6 +158,16 @@ export function ExperienceDetailClient({ slug }: ExperienceDetailClientProps) {
     project.caseStudy.resolutions[0]?.id ?? ""
   );
   const [selectedNodeIdx, setSelectedNodeIdx] = useState<number>(0);
+  const [benchmarkViews, setBenchmarkViews] = useState<
+    Record<string, BenchmarkView>
+  >({});
+
+  const benchmarks = PINAX_BENCHMARKS[locale];
+  const getBenchmarkView = (id: string): BenchmarkView =>
+    benchmarkViews[id] ?? "after";
+  const setBenchmarkView = (id: string, view: BenchmarkView) => {
+    setBenchmarkViews((prev) => ({ ...prev, [id]: view }));
+  };
 
   const resolutions = project.caseStudy.resolutions;
   const hasCategories = resolutions.some((r) => Boolean(r.category));
@@ -235,29 +352,51 @@ export function ExperienceDetailClient({ slug }: ExperienceDetailClientProps) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -4 }}
               transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
-              className="mt-4 grid gap-4 md:grid-cols-2"
+              className="mt-4 space-y-4"
             >
-              <div className="rounded-2xl border border-[#E7E2D8] bg-white/90 p-5 dark:border-violet-400/20 dark:bg-[#121528]/85">
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-700 dark:text-violet-300">
-                  {isEn ? "Objective & Context" : "Objetivo y Contexto"}
-                </p>
-                <p className="mt-2 text-xs leading-relaxed text-stone-600 sm:text-sm dark:text-slate-300">
-                  {project.caseStudy.challenge}
-                </p>
-
-                <div className="mt-4 border-t border-[#E7E2D8] pt-3.5 dark:border-violet-400/15">
-                  <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-stone-500 dark:text-slate-400">
-                    {isEn ? "Verified Outcomes" : "Resultados Verificables"}
+              <div className="grid gap-4 md:grid-cols-2">
+                <div className="rounded-2xl border border-[#E7E2D8] bg-white/90 p-5 dark:border-violet-400/20 dark:bg-[#121528]/85">
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-700 dark:text-violet-300">
+                    {isEn ? "Objective & Context" : "Objetivo y Contexto"}
                   </p>
-                  <ul className="mt-2 space-y-2">
-                    {project.caseStudy.impact.map((item) => (
+                  <p className="mt-2 text-xs leading-relaxed text-stone-600 sm:text-sm dark:text-slate-300">
+                    {project.caseStudy.challenge}
+                  </p>
+
+                  <div className="mt-4 border-t border-[#E7E2D8] pt-3.5 dark:border-violet-400/15">
+                    <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-stone-500 dark:text-slate-400">
+                      {isEn ? "Verified Outcomes" : "Resultados Verificables"}
+                    </p>
+                    <ul className="mt-2 space-y-2">
+                      {project.caseStudy.impact.map((item) => (
+                        <li
+                          key={item}
+                          className="flex items-start gap-2 text-xs leading-relaxed text-stone-700 sm:text-sm dark:text-slate-200"
+                        >
+                          <CheckCircle2
+                            size={14}
+                            className="mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400"
+                          />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <div className="rounded-2xl border border-[#E7E2D8] bg-white/90 p-5 dark:border-violet-400/20 dark:bg-[#121528]/85">
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-700 dark:text-violet-300">
+                    {isEn ? "Key Team Deliverables" : "Entregables Clave en Equipo"}
+                  </p>
+                  <ul className="mt-2.5 space-y-2.5">
+                    {project.caseStudy.architecture.map((item) => (
                       <li
                         key={item}
-                        className="flex items-start gap-2 text-xs leading-relaxed text-stone-700 sm:text-sm dark:text-slate-200"
+                        className="flex items-start gap-2.5 rounded-xl border border-[#E7E2D8]/80 bg-[#FBF8F3]/80 p-3 text-xs leading-relaxed text-stone-700 sm:text-sm dark:border-violet-400/15 dark:bg-[#0B0D1A]/80 dark:text-slate-200"
                       >
-                        <CheckCircle2
-                          size={14}
-                          className="mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400"
+                        <ShieldCheck
+                          size={15}
+                          className="mt-0.5 shrink-0 text-amber-700 dark:text-violet-300"
                         />
                         <span>{item}</span>
                       </li>
@@ -266,25 +405,104 @@ export function ExperienceDetailClient({ slug }: ExperienceDetailClientProps) {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-[#E7E2D8] bg-white/90 p-5 dark:border-violet-400/20 dark:bg-[#121528]/85">
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-700 dark:text-violet-300">
-                  {isEn ? "Key Team Deliverables" : "Entregables Clave en Equipo"}
-                </p>
-                <ul className="mt-2.5 space-y-2.5">
-                  {project.caseStudy.architecture.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-2.5 rounded-xl border border-[#E7E2D8]/80 bg-[#FBF8F3]/80 p-3 text-xs leading-relaxed text-stone-700 sm:text-sm dark:border-violet-400/15 dark:bg-[#0B0D1A]/80 dark:text-slate-200"
-                    >
-                      <ShieldCheck
-                        size={15}
-                        className="mt-0.5 shrink-0 text-amber-700 dark:text-violet-300"
-                      />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+              {project.id === "pinax-platform" ? (
+                <div className="rounded-2xl border border-[#E7E2D8] bg-white/90 p-5 dark:border-violet-400/20 dark:bg-[#121528]/85">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <p className="flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-700 dark:text-violet-300">
+                      <ArrowLeftRight size={13} />
+                      <span>
+                        {isEn
+                          ? "Engineering Benchmarks · Before → After"
+                          : "Benchmarks de Ingeniería · Antes → Después"}
+                      </span>
+                    </p>
+                    <span className="font-mono text-[11px] text-stone-500 dark:text-slate-400">
+                      {isEn
+                        ? "Toggle each card to inspect"
+                        : "Alterna cada card para comparar"}
+                    </span>
+                  </div>
+
+                  <div className="mt-3.5 grid gap-3.5 sm:grid-cols-2">
+                    {benchmarks.map((item) => {
+                      const view = getBenchmarkView(item.id);
+                      const isAfter = view === "after";
+                      return (
+                        <div
+                          key={item.id}
+                          className="flex flex-col justify-between rounded-xl border border-[#E7E2D8] bg-[#FBF8F3]/75 p-4 transition-colors duration-150 ease-out dark:border-violet-400/15 dark:bg-[#0B0D1A]/80"
+                        >
+                          <div>
+                            <div className="flex flex-wrap items-center justify-between gap-2">
+                              <h3 className="font-mono text-xs font-bold text-stone-900 sm:text-sm dark:text-violet-50">
+                                {item.title}
+                              </h3>
+                              <span className="rounded-full border border-[#E7E2D8] bg-white px-2 py-0.5 font-mono text-[10px] font-semibold text-amber-700 dark:border-violet-400/25 dark:bg-[#121528] dark:text-violet-300">
+                                {item.deltaBadge}
+                              </span>
+                            </div>
+
+                            <div className="mt-2.5 inline-flex items-center rounded-lg border border-[#E7E2D8] bg-white/90 p-0.5 dark:border-violet-400/20 dark:bg-[#121528]">
+                              <button
+                                type="button"
+                                onClick={() => setBenchmarkView(item.id, "before")}
+                                aria-pressed={!isAfter}
+                                className={`cursor-pointer rounded-md px-2.5 py-1 font-mono text-[10px] font-semibold transition-colors duration-150 ease-out ${
+                                  !isAfter
+                                    ? "bg-rose-600 text-white dark:bg-rose-500/90 dark:text-white"
+                                    : "text-stone-500 hover:text-stone-900 dark:text-slate-400 dark:hover:text-white"
+                                }`}
+                              >
+                                {isEn ? "Before" : "Antes"}
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => setBenchmarkView(item.id, "after")}
+                                aria-pressed={isAfter}
+                                className={`cursor-pointer rounded-md px-2.5 py-1 font-mono text-[10px] font-semibold transition-colors duration-150 ease-out ${
+                                  isAfter
+                                    ? "bg-emerald-700 text-white dark:bg-emerald-400 dark:text-[#0B0D1A]"
+                                    : "text-stone-500 hover:text-stone-900 dark:text-slate-400 dark:hover:text-white"
+                                }`}
+                              >
+                                {isEn ? "After" : "Después"}
+                              </button>
+                            </div>
+
+                            <AnimatePresence mode="wait" initial={false}>
+                              <m.div
+                                key={`${item.id}-${view}`}
+                                initial={{ opacity: 0, y: 3 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                exit={{ opacity: 0, y: -3 }}
+                                transition={{ duration: 0.15, ease: EASE_OUT_EXPO }}
+                                className={`mt-3 rounded-lg border p-3 ${
+                                  isAfter
+                                    ? "border-emerald-500/25 bg-emerald-500/[0.06]"
+                                    : "border-rose-500/25 bg-rose-500/[0.06]"
+                                }`}
+                              >
+                                <p
+                                  className={`text-xs font-bold ${
+                                    isAfter
+                                      ? "text-emerald-800 dark:text-emerald-300"
+                                      : "text-rose-700 dark:text-rose-300"
+                                  }`}
+                                >
+                                  {isAfter ? item.afterHeadline : item.beforeHeadline}
+                                </p>
+                                <p className="mt-1 text-xs leading-relaxed text-stone-600 dark:text-slate-300">
+                                  {isAfter ? item.afterDetail : item.beforeDetail}
+                                </p>
+                              </m.div>
+                            </AnimatePresence>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              ) : null}
             </m.div>
           ) : null}
 

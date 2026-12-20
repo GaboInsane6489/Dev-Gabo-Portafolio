@@ -4,13 +4,12 @@ export type SectionId =
   | "inicio"
   | "acerca"
   | "experiencia"
-  | "ingenieria"
   | "servicios";
 
 export interface NavItem {
   id: SectionId;
   label: string;
-  href: "/" | "/acerca" | "/experiencia" | "/ingenieria" | "/servicios";
+  href: "/" | "/acerca" | "/experiencia" | "/servicios";
 }
 
 export interface SocialLink {

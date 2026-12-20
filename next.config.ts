@@ -11,6 +11,15 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async redirects() {
+    return [
+      {
+        source: "/ingenieria",
+        destination: "/experiencia/pinax-platform",
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

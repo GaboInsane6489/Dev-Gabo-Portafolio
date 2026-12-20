@@ -65,12 +65,12 @@ export const TRANSLATIONS: Record<Locale, LocalizedContent> = {
       location: "Caracas, Venezuela · Remoto / Híbrido",
       statusBadge: "En línea · Caracas",
       roles: [
-        "Software Engineer",
-        "Full Stack Developer",
-        "Next.js & BFF Architect",
-        "AI & n8n Automation",
+        "Frontend & BFF Systems Engineer",
+        "Next.js & TypeScript Specialist",
+        "Real-Time & Zero-Trust UI",
+        "AI & n8n Workflows",
       ],
-      bio: "Diseño arquitecturas Next.js Zero-Trust, pipelines IA en tiempo real y sistemas que escalan a +20k usuarios diarios. En Obeltech lidero la capa Frontend/BFF (15/15 Stored Procedures, streaming SSE 0 F5).",
+      bio: "Transformo flujos complejos y sistemas críticos (IA, finanzas, alto tráfico) en aplicaciones Next.js rápidas, seguras y en tiempo real — sin recargas ni fugas de estado. Hoy lidero la capa Frontend/BFF en Obeltech.",
       hireCta: "Contratar",
       cvCta: "Descargar CV",
       cvPreviewCta: "Ver CV",
@@ -79,7 +79,7 @@ export const TRANSLATIONS: Record<Locale, LocalizedContent> = {
     },
     about: {
       title: "Acerca de Mí",
-      bio: "Ingeniero de Software y estudiante de Ingeniería en Informática en el IUJO (Caracas). En Obeltech C.A. lidero la capa Frontend/BFF en Next.js sobre una arquitectura de 4 capas (n8n/IA, Hasura, PostgreSQL y UI), habiendo resuelto +45 incidencias críticas en producción: seguridad Zero-Trust, migración a 15/15 Stored Procedures, streaming SSE resiliente a HTTP/3 y optimización algorítmica de datos. Previamente desarrollé sistemas de economía en tiempo real para +20k usuarios diarios.",
+      bio: "Ingeniero de Software y estudiante de Ingeniería en Informática en el IUJO (Caracas). En Obeltech C.A. lidero la capa Frontend/BFF en Next.js sobre una arquitectura de 4 capas (n8n/IA, Hasura, PostgreSQL y UI), habiendo resuelto 42+ incidencias críticas en producción: seguridad Zero-Trust, migración a 15/15 Stored Procedures, streaming SSE resiliente a HTTP/3 y optimización algorítmica de datos. Previamente desarrollé sistemas de economía en tiempo real para +20k usuarios diarios.",
       experienceHeading: "Experiencia",
       educationHeading: "Educación",
       skillsHeading: "Habilidades Técnicas",
@@ -91,7 +91,7 @@ export const TRANSLATIONS: Record<Locale, LocalizedContent> = {
           period: "Ago. 2026 – Actualidad",
           location: "Caracas · Híbrido",
           description:
-            "Responsable de la capa Frontend/BFF (Next.js, TypeScript, Tailwind) en coordinación directa con Backend, BD e IA/n8n, resolviendo +45 incidencias críticas en producción.",
+            "Responsable de la capa Frontend/BFF (Next.js, TypeScript, Tailwind) en coordinación directa con Backend, BD e IA/n8n, resolviendo 42+ incidencias críticas en producción.",
           highlights: [
             "Seguridad Zero-Trust BFF (cookies HttpOnly, HMAC timingSafeEqual, RBAC) y migración Hasura-First de 15/15 Stored Procedures.",
             "Streaming SSE dual resiliente a Cloudflare HTTP/3 (Keep-Alive 15s, cola serializada) eliminando race conditions y recargas (0 F5).",
@@ -194,12 +194,12 @@ export const TRANSLATIONS: Record<Locale, LocalizedContent> = {
       location: "Caracas, Venezuela · Remote / Hybrid",
       statusBadge: "Online · Caracas",
       roles: [
-        "Software Engineer",
-        "Full Stack Developer",
-        "Next.js & BFF Architect",
-        "AI & n8n Automation",
+        "Frontend & BFF Systems Engineer",
+        "Next.js & TypeScript Specialist",
+        "Real-Time & Zero-Trust UI",
+        "AI & n8n Workflows",
       ],
-      bio: "I architect Zero-Trust Next.js BFFs, real-time AI pipelines, and systems scaling to 20k+ daily users. At Obeltech I own the Frontend/BFF layer (15/15 Stored Procedures, 0-reload SSE streaming).",
+      bio: "I turn complex workflows and mission-critical systems (AI, finance, high-traffic) into fast, secure, real-time Next.js apps—with zero reloads and zero state leaks. Currently owning the Frontend/BFF layer at Obeltech.",
       hireCta: "Hire Me",
       cvCta: "Download CV",
       cvPreviewCta: "View CV",
@@ -208,7 +208,7 @@ export const TRANSLATIONS: Record<Locale, LocalizedContent> = {
     },
     about: {
       title: "About Me",
-      bio: "Software Engineer and Computer Engineering student at IUJO (Caracas). At Obeltech C.A. I own the Next.js Frontend/BFF layer within a 4-tier architecture (AI/n8n, Hasura, PostgreSQL, UI), resolving 45+ production issues across Zero-Trust security, 15/15 Stored Procedures migration, HTTP/3-resilient SSE streaming, and algorithmic data isolation—backed by prior high-traffic experience (20k+ DAU).",
+      bio: "Software Engineer and Computer Engineering student at IUJO (Caracas). At Obeltech C.A. I own the Next.js Frontend/BFF layer within a 4-tier architecture (AI/n8n, Hasura, PostgreSQL, UI), resolving 42+ production issues across Zero-Trust security, 15/15 Stored Procedures migration, HTTP/3-resilient SSE streaming, and algorithmic data isolation—backed by prior high-traffic experience (20k+ DAU).",
       experienceHeading: "Experience",
       educationHeading: "Education",
       skillsHeading: "Technical Skills",
@@ -220,7 +220,7 @@ export const TRANSLATIONS: Record<Locale, LocalizedContent> = {
           period: "Aug 2026 – Present",
           location: "Caracas · Hybrid",
           description:
-            "Owning the Frontend/BFF layer (Next.js, TypeScript, Tailwind) in tight 4-layer coordination with Backend, DB, and AI/n8n engineers—resolving 45+ production issues.",
+            "Owning the Frontend/BFF layer (Next.js, TypeScript, Tailwind) in tight 4-layer coordination with Backend, DB, and AI/n8n engineers—resolving 42+ production issues.",
           highlights: [
             "Zero-Trust BFF hardening (HttpOnly sessions, timingSafeEqual HMAC, RBAC) and Hasura-First migration across 15/15 Stored Procedures.",
             "HTTP/3-resilient dual SSE tunnel (15s Keep-Alive, serialized queue) eliminating race conditions and manual reloads (0 F5).",
