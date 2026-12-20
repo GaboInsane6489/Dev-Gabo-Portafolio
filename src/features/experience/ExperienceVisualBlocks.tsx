@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useReducedMotion } from "framer-motion";
 import {
   ArrowUpRight,
   Bug,
@@ -74,6 +75,7 @@ const PLAYBOOK_ITEMS: PlaybookItem[] = [
 export function ExperienceShowcaseBanner() {
   const { locale } = useLocale();
   const isEn = locale === "en";
+  const prefersReducedMotion = useReducedMotion();
 
   const metrics = [
     {
@@ -98,7 +100,7 @@ export function ExperienceShowcaseBanner() {
     <Reveal className="mt-6">
       <div className="overflow-hidden rounded-3xl border border-[#E7E2D8] bg-white/90 shadow-[0_18px_45px_-28px_rgba(28,25,23,0.16)] backdrop-blur-xs dark:border-violet-400/20 dark:bg-[#121528]/90 dark:shadow-[0_18px_50px_-26px_rgba(139,92,246,0.22)]">
         <div className="grid items-stretch lg:grid-cols-12">
-          {/* 16:9 Twilight Production Showcase Visual (ready for Veo video loop) */}
+          {/* 16:9 Twilight Production Showcase Video Loop */}
           <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#0B0D1A] lg:col-span-7 lg:aspect-auto lg:min-h-[300px]">
             <Image
               src="/images/exp-showcase-poster.jpg"
@@ -112,8 +114,28 @@ export function ExperienceShowcaseBanner() {
               sizes="(max-width: 1024px) 100vw, 58vw"
               className="object-cover"
             />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-stone-950/65 via-stone-950/20 to-transparent" />
-            <div className="absolute bottom-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-stone-950/75 px-3 py-1 font-mono text-[11px] font-semibold text-white backdrop-blur-md">
+
+            {!prefersReducedMotion ? (
+              <video
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="metadata"
+                poster="/images/exp-showcase-poster.jpg"
+                aria-label={
+                  isEn
+                    ? "Gabriel González production engineering studio loop"
+                    : "Animación del estudio de ingeniería en producción de Gabriel González"
+                }
+                className="relative z-10 h-full w-full object-cover"
+              >
+                <source src="/videos/exp-showcase-loop.mp4" type="video/mp4" />
+              </video>
+            ) : null}
+
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-20 bg-gradient-to-t from-stone-950/65 via-stone-950/20 to-transparent" />
+            <div className="absolute bottom-3.5 left-3.5 z-20 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-stone-950/75 px-3 py-1 font-mono text-[11px] font-semibold text-white backdrop-blur-md">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
               <span>
                 {isEn
