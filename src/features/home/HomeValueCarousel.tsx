@@ -14,6 +14,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { useLocale } from "@/shared/contexts/LocaleContext";
+import { useTheme } from "@/shared/contexts/ThemeContext";
 import { EASE_OUT_EXPO, Reveal } from "@/shared/motion/MotionPrimitives";
 
 interface ValueScene {
@@ -115,13 +116,21 @@ const VALUE_SCENES: ValueScene[] = [
 
 export function HomeValueCarousel() {
   const { locale } = useLocale();
+  const { theme } = useTheme();
   const isEn = locale === "en";
+  const isNight = theme === "dark";
   const prefersReducedMotion = useReducedMotion();
 
   const [activeIndex, setActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
 
   const activeScene = VALUE_SCENES[activeIndex] ?? VALUE_SCENES[0]!;
+  const activeVideoSrc = isNight
+    ? "/videos/home-studio-loop-night.mp4"
+    : "/videos/home-studio-loop.mp4";
+  const activePosterSrc = isNight
+    ? "/images/home-studio-poster-night.jpg"
+    : "/images/home-studio-poster.jpg";
 
   useEffect(() => {
     if (isPaused || prefersReducedMotion) return;
@@ -181,7 +190,7 @@ export function HomeValueCarousel() {
         </div>
       </Reveal>
 
-      {/* Main Stage: Continuous Lo-Fi Studio Video Loop + Rotating Value Pitch */}
+      {/* Main Stage: Continuous Day/Night Lo-Fi Studio Video Loop + Rotating Value Pitch */}
       <div
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
@@ -190,41 +199,53 @@ export function HomeValueCarousel() {
         className="overflow-hidden rounded-3xl border border-[#E7E2D8] bg-white/90 shadow-[0_20px_50px_-30px_rgba(28,25,23,0.18)] backdrop-blur-xs dark:border-violet-400/20 dark:bg-[#121528]/90 dark:shadow-[0_20px_55px_-28px_rgba(139,92,246,0.22)]"
       >
         <div className="grid items-stretch lg:grid-cols-12">
-          {/* Continuous 16:9 Lo-Fi Animated Studio Loop */}
+          {/* Continuous 16:9 Day/Night Lo-Fi Animated Studio Loop */}
           <div className="relative aspect-[16/9] w-full overflow-hidden bg-[#FBF8F3] lg:col-span-7 lg:aspect-auto lg:min-h-[360px] dark:bg-[#0B0D1A]">
-            {prefersReducedMotion ? (
-              <Image
-                src="/images/home-studio-poster.jpg"
-                alt={
-                  isEn
-                    ? "Gabriel González Lo-Fi engineering studio"
-                    : "Estudio Lo-Fi de ingeniería de Gabriel González"
-                }
-                fill
-                sizes="(max-width: 1024px) 100vw, 60vw"
-                className="object-cover"
-              />
-            ) : (
+            {/* Instant Day/Night poster backdrop so theme switching never flashes black */}
+            <Image
+              src="/images/home-studio-poster.jpg"
+              alt={
+                isEn
+                  ? "Gabriel González Lo-Fi engineering studio (Day)"
+                  : "Estudio Lo-Fi de ingeniería de Gabriel González (Día)"
+              }
+              fill
+              sizes="(max-width: 1024px) 100vw, 60vw"
+              className="object-cover"
+            />
+            <Image
+              src="/images/home-studio-poster-night.jpg"
+              alt=""
+              aria-hidden="true"
+              fill
+              sizes="(max-width: 1024px) 100vw, 60vw"
+              className={`object-cover transition-opacity duration-500 ease-out ${
+                isNight ? "opacity-100" : "opacity-0"
+              }`}
+            />
+
+            {!prefersReducedMotion ? (
               <video
+                key={activeVideoSrc}
                 autoPlay
                 loop
                 muted
                 playsInline
                 preload="metadata"
-                poster="/images/home-studio-poster.jpg"
+                poster={activePosterSrc}
                 aria-label={
                   isEn
                     ? "Gabriel González Lo-Fi engineering studio animation"
                     : "Animación Lo-Fi del estudio de ingeniería de Gabriel González"
                 }
-                className="h-full w-full object-cover"
+                className="relative z-10 h-full w-full object-cover"
               >
-                <source src="/videos/home-studio-loop.mp4" type="video/mp4" />
+                <source src={activeVideoSrc} type="video/mp4" />
               </video>
-            )}
+            ) : null}
 
             {/* Subtle bottom gradient for proof pill legibility */}
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-stone-950/60 via-stone-950/15 to-transparent" />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 h-20 bg-gradient-to-t from-stone-950/60 via-stone-950/15 to-transparent" />
 
             <AnimatePresence mode="wait">
               <m.div
@@ -233,7 +254,7 @@ export function HomeValueCarousel() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -4 }}
                 transition={{ duration: 0.2, ease: EASE_OUT_EXPO }}
-                className="absolute bottom-3.5 left-3.5 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-stone-950/75 px-3 py-1 font-mono text-[11px] font-semibold text-white backdrop-blur-md"
+                className="absolute bottom-3.5 left-3.5 z-20 inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-stone-950/75 px-3 py-1 font-mono text-[11px] font-semibold text-white backdrop-blur-md"
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-amber-400 dark:bg-violet-300" />
                 <span>{isEn ? activeScene.proofEn : activeScene.proofEs}</span>
